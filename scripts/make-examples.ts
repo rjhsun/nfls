@@ -2,7 +2,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-  addWire, componentFile, EMPTY, generateSymbol, LibrarySet, loadLibrary, placedPins, PROBE_COLORS, schematicPins,
+  addWire, componentFile, EMPTY, generateSymbol, LibrarySet, loadLibrary, placedPins, isProbe, PALETTE, schematicPins,
   type Component, type Instance, type ParamValue, type Point, type Rotation, type SchematicView, type SymbolView,
 } from "../src/index.ts";
 
@@ -36,7 +36,7 @@ function write(name: string, description: string, { parts, wires = [], labels = 
   let probes = 0;
   const instances = Object.entries(parts).map(([id, [of, x, y, { rot = 0, mirror = false, ...params } = {}]]): Instance => ({
     id, of: find(`builtin/${of}`) ? `builtin/${of}` : `${LIBRARY}/${of}`, x, y, rot: rot as Rotation, mirror: mirror === true,
-    params: { ...(of === "wave_probe" && { color: PROBE_COLORS[probes++ % PROBE_COLORS.length]! }), ...(params as Record<string, ParamValue>) },
+    params: { ...(isProbe(`builtin/${of}`) && { color: PALETTE[probes++ % PALETTE.length]!.color }), ...(params as Record<string, ParamValue>) },
   }));
   const pins = new Map(placedPins(instances, find).map((p) => [`${p.part}.${p.pin}`, p.at]));
   let schematic: SchematicView = { ...EMPTY, instances };
@@ -64,7 +64,7 @@ function write(name: string, description: string, { parts, wires = [], labels = 
     const inst = instances.find((i) => i.id === part);
     if (!at || !inst) throw new Error(`${name}: there is no pin ${key}`);
     const [x, y] = at;
-    const below = inst.of.includes("bus_decoder") || (inst.of.includes("mux") && pin.startsWith("S"));
+    const below = inst.of.includes("bus_") || (inst.of.includes("mux") && pin.startsWith("S"));
     const end: Point = below ? [x, y + 3] : [x + (x < inst.x ? -4 : 4), y];
     schematic = addWire(schematic, [at, end], find);
     labels = [...labels, [net, below || x < inst.x ? end[0] : x + 1, end[1]]];
@@ -286,9 +286,9 @@ write("full_adder", "Adds three bits, which go through all eight combinations. S
 
 const down = (letter: string, from: number) => Array.from({ length: from + 1 }, (_, i) => `${letter}${from - i}`);
 const four = [0, 1, 2, 3];
-/** A bus decoder, with a named wire on every pin. The highest bit comes first. */
-function display(id: string, [x, y]: Point, nets: string[], radix = "Decimal"): Required<Pick<Drawing, "parts" | "nets">> {
-  return { parts: { [id]: ["bus_decoder", x, y, { bits: nets.length, radix }] }, nets: Object.fromEntries(nets.map((n, i) => [`${id}.D${nets.length - 1 - i}`, n])) };
+/** A bus decoder or bus probe, with a named wire on every pin. The highest bit comes first. */
+function display(id: string, [x, y]: Point, nets: string[], radix = "Decimal", kind = "bus_decoder"): Required<Pick<Drawing, "parts" | "nets">> {
+  return { parts: { [id]: [kind, x, y, { bits: nets.length, radix }] }, nets: Object.fromEntries(nets.map((n, i) => [`${id}.D${nets.length - 1 - i}`, n])) };
 }
 /** Puts several pieces of a drawing together. */
 const together = (...drawings: Drawing[]): Drawing => ({
@@ -423,7 +423,7 @@ chain("random_sequence", "A shift register that feeds itself. The XNOR of the la
 write("traffic_light", "A counter steps through eight equal times. Green lasts three, yellow one and red four. Three gates and two inverters turn the count into the lights. Try to give yellow two steps.", {
   parts: {
     P1: pulse(4, 7, MHZ), U1: ["my_counter4", 18, 6], GND: ["gnd", 15, 10], U2: ["nand2", 37, 8], U3: ["not", 37, 15], U4: ["not", 46, 19], U5: ["and2", 58, 9], U6: ["and2", 58, 18],
-    GREEN: ["lamp", 65, 9], YELLOW: ["lamp", 65, 18], RED: ["lamp", 65, 24],
+    GREEN: ["lamp", 65, 9, { color: PALETTE[2]!.color }], YELLOW: ["lamp", 65, 18], RED: ["lamp", 65, 24, { color: PALETTE[1]!.color }],
   },
   wires: [
     ["P1.Y", "U1.CLK"], ["U1.CLR", [15, 9], "GND.Y"], ["U1.Q0", "U2.A"], ["U1.Q1", "U2.B"], ["U1.Q2", 30, "U3.A"], [[30, 15], [30, 24], "RED.A"], ["U2.Y", "U5.A"], [[42, 8], [42, 19], "U4.A"],
@@ -503,7 +503,7 @@ write("comparator", "Compares two numbers of two bits. A equals B when both pair
 write("parity", "The sender adds PARITY to make the number of ones even. The receiver checks this and turns on ERROR when the number is odd. Click FLIP to damage D0 on its way. Two damaged bits would cancel out and go unnoticed.", together(countingInputs(["D0", "D1", "D2", "D3"]), {
   parts: {
     U1: ["xor2", 32, 4], U2: ["xor2", 32, 10], U3: ["xor2", 45, 7], PARITY: probe(56, 7), FLIP: ["toggle", 4, 24, { initial: 0 }],
-    U4: ["xor2", 32, 20], U5: ["xor2", 45, 21], U6: ["xor2", 45, 28], U7: ["xor2", 57, 24], U8: ["xor2", 69, 25], ERROR: ["lamp", 76, 25],
+    U4: ["xor2", 32, 20], U5: ["xor2", 45, 21], U6: ["xor2", 45, 28], U7: ["xor2", 57, 24], U8: ["xor2", 69, 25], ERROR: ["lamp", 76, 25, { color: PALETTE[1]!.color }],
   },
   wires: [
     ["U1.Y", 39, "U3.A"], ["U2.Y", 39, "U3.B"], ["U3.Y", "PARITY.A"], ["FLIP.Y", [14, 24]], ["U4.Y", "U5.A"], ["U5.Y", 51, "U7.A"], ["U6.Y", 51, "U7.B"], ["U7.Y", "U8.A"], ["U8.Y", "ERROR.A"],
@@ -583,7 +583,8 @@ write("edge_detector", "PULSE is 1 for one clock period each time IN goes from 0
 });
 
 write("register", "Stores a number of four bits. DATA counts all the time. STORED takes its value at the rising edge of CLK while EN is 1, and holds it in between. Stop and select the register to change its width.", together(
-  display("DATA", [18, 27], down("D", 3)), display("STORED", [44, 27], down("Q", 3)), {
+  display("D", [18, 27], down("D", 3)), display("Q", [44, 27], down("Q", 3)),
+  display("DATA", [28, 27], down("D", 3), "Decimal", "bus_probe"), display("STORED", [54, 27], down("Q", 3), "Decimal", "bus_probe"), {
     parts: {
       P1: pulse(4, 7, MHZ), P2: pulse(4, 17, MHZ / 5, 20), CLK: probe(14, 3), LOAD: probe(14, 17), GND: ["gnd", 15, 9], U1: ["my_counter4", 18, 6], U2: ["register_en", 46, 6, { bits: 4 }],
     },

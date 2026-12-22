@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
-  addShape, addWire, arcThrough, around, checkPins, connect, copySelection, deleteSelection, distanceTo, EMPTY, generateSymbol, handles, insert, isGenerated, loadLibrary, componentFile, moveHandle, moveInstance, moveInSymbol, movePoint, moveSelection, moveWirePiece,
-  newInstance, noSelection, onPath, parseComponent, place, pinsOverlap, placedPins, pointKey, renamePart, routeWire, SchematicDocument, serializeComponent, shift, simplify, surroundings, tidyWires, wouldContainItself,
+  addShape, addWire, arcThrough, around, checkPins, connect, copySelection, deleteSelection, distanceTo, EMPTY, generateSymbol, handles, insert, isGenerated, lampColor, loadLibrary, looseEndAt, componentFile, moveHandle, moveInstance, moveInSymbol, movePoint, moveSelection, moveWireEnd, moveWirePiece,
+  newInstance, noSelection, onPath, PALETTE, parseComponent, place, pinsOverlap, placedPins, pointKey, renamePart, routeWire, SchematicDocument, serializeComponent, shift, simplify, surroundings, tidyWires, wouldContainItself,
   type Component, type Point, type Rotation, type SchematicView, type Selection, type Shape, type SymbolView, type Wire,
 } from "../src/index.ts";
 import { circuit, libraries } from "./helpers.ts";
@@ -191,10 +191,10 @@ describe("adding and copying", () => {
     expect(groups.get("P2.P")).not.toBe(groups.get("P1.P"));
   });
 
-  test("each waveform probe gets a color of its own", () => {
+  test("each probe gets a color of its own", () => {
     let s = EMPTY;
-    for (let i = 0; i < 8; i++) s = insert(s, { ...EMPTY, instances: [{ ...newInstance("builtin/wave_probe", s), y: 5 * i }] }, find).schematic;
-    expect(new Set(s.instances.map((i) => i.params.color)).size).toBe(8);
+    for (let i = 0; i < PALETTE.length; i++) s = insert(s, { ...EMPTY, instances: [{ ...newInstance(`builtin/${i % 2 ? "bus" : "wave"}_probe`, s), y: 10 * i }] }, find).schematic;
+    expect(new Set(s.instances.map((i) => i.params.color)).size).toBe(PALETTE.length);
   });
 
   test("a part dropped on a wire connects to it", () => {
@@ -407,4 +407,59 @@ describe("wires from a part to itself", () => {
       expect(pins.filter((p) => p !== a && p !== b && onPath(p.at, path))).toEqual([]);
     }
   });
+});
+
+describe("the loose end of a wire", () => {
+  const wire = (...points: Point[]): Wire => ({ points });
+
+  test("is only one that nothing touches", () => {
+    const s: SchematicView = { ...EMPTY, instances: [{ ...newInstance("builtin/vdd", EMPTY), x: 0, y: 0 }], wires: [wire([0, 0], [0, 5]), wire([0, 5], [4, 5]), wire([0, 5], [-4, 5])] };
+    expect(looseEndAt(s, [0, 0], find)).toBeUndefined();
+    expect(looseEndAt(s, [0, 5], find)).toBeUndefined();
+    expect(looseEndAt(s, [4.3, 5.2], find)).toEqual({ wire: 1, end: "last", at: [4, 5] });
+    expect(looseEndAt(s, [2, 5], find)).toBeUndefined();
+  });
+
+  test("connects to the middle of another wire, and takes its label along", () => {
+    const s: SchematicView = { ...EMPTY, wires: [wire([0, 0], [5, 0]), wire([10, -5], [10, 5])], labels: [{ net: "a", x: 5, y: 0 }] };
+    const { schematic, selection } = moveWireEnd(s, 0, "last", [10, 0], find);
+    expect(connect(asComponent(schematic), find)).toMatchObject({ junctions: [[10, 0]], problems: [] });
+    expect(new Set(connect(asComponent(schematic), find).wireNets).size).toBe(1);
+    expect(selection.wires.size).toBe(1);
+  });
+
+  test("can be dragged anywhere without breaking or adding other connections", () => {
+    let joined = 0;
+    let crowded = 0;
+    for (let seed = 0; seed < 300; seed++) {
+      const r = random(seed);
+      let s = randomSchematic(r);
+      const start = r.of(placedPins(s.instances, find)).at;
+      s = addWire(s, simplify([start, [start[0], start[1] + r.int(-3, 3)], [start[0] + r.int(1, 4), start[1] + r.int(-3, 3)]].map(([x, y], i, all): Point => (i === 2 ? [x!, all[1]![1]!] : [x!, y!]))), find);
+      const ends = s.wires.flatMap((w) => [w.points[0]!, w.points.at(-1)!]).map((p) => looseEndAt(s, p, find)).filter((e) => e !== undefined);
+      if (ends.length === 0) continue;
+      const { wire: index, end } = r.of(ends);
+      const target = r.of(placedPins(s.instances, find));
+      const next = moveWireEnd(s, index, end, target.at, find).schematic;
+      expect(broken(s, next), `seed ${seed}`).toEqual([]);
+      for (const { points } of next.wires) for (let i = 1; i < points.length; i++) expect(points[i]![0] === points[i - 1]![0] || points[i]![1] === points[i - 1]![1], `seed ${seed}`).toBe(true);
+      const [before, after] = [pinGroups(s), pinGroups(next)];
+      const count = (g: Map<string, number>) => new Set(g.values()).size;
+      // In a crowded place there may be no way without touching something else. The editor says so then.
+      if (count(before) - count(after) > 1) crowded++;
+      if (count(before) !== count(after)) joined++;
+    }
+    expect(joined).toBeGreaterThan(50);
+    expect(crowded).toBeLessThan(8);
+  });
+});
+
+test("a lamp is amber until another color is picked", () => {
+  const amber = PALETTE.find((c) => c.name === "Amber")!;
+  expect(lampColor(undefined)).toBe(amber.bright);
+  expect(find("builtin/lamp")!.builtin!.params[0]!.default).toBe(amber.color);
+  expect(lampColor(PALETTE[1]!.color)).toBe(PALETTE[1]!.bright);
+  // A color from an older file stays, and anything else can't get into the page.
+  expect(lampColor("#123456")).toBe("#123456");
+  expect(lampColor("red;x:url(y)")).toBe(amber.bright);
 });

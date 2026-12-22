@@ -1,5 +1,5 @@
 /** Runs the open schematic: keeps the simulation in step with the clock on the wall. */
-import { driveInputs, flatten, Simulator, type Component, type Find, type Netlist, type Problem, type Scope } from "../src/index.ts";
+import { driveInputs, flatten, isProbe, Simulator, type Component, type Find, type Instance, type Netlist, type Problem, type Scope, type Trace } from "../src/index.ts";
 
 /** At normal speed, the fastest pulse input goes through this many periods each second. */
 const PERIODS_PER_SECOND = 2;
@@ -26,8 +26,8 @@ export class Run {
   readonly period: number | undefined;
   /** Normal speed, in ns per second. */
   readonly normal: number;
-  /** The waveform probes in the whole design. */
-  readonly probes: { path: string; color: string }[];
+  /** The waveform and bus probes in the whole design, with what they recorded. The highest bit comes first. */
+  readonly probes: { path: string; params: Instance["params"]; traces: Trace[] }[];
 
   private readonly netlist: Netlist;
   private readonly inputs = new Map<number, string>();
@@ -43,7 +43,7 @@ export class Run {
     const frequencies = netlist.devices.filter((d) => d.kind === "pulse").map((d) => Number(d.params.frequency));
     this.period = frequencies.length ? 1e9 / Math.max(...frequencies) : undefined;
     this.normal = this.period ? this.period * PERIODS_PER_SECOND : WITHOUT_PULSE * this.sim.slowest;
-    this.probes = netlist.devices.filter((d) => d.kind === "wave_probe").map((d) => ({ path: d.path, color: String(d.params.color) }));
+    this.probes = netlist.devices.filter((d) => isProbe(`builtin/${d.kind}`)).map(({ path, params, nets }) => ({ path, params, traces: nets.map((n) => this.sim.history.get(n)!) }));
     for (const d of netlist.devices) if (d.kind === "toggle") this.inputs.set(d.nets[0]!, d.path);
     this.frame = requestAnimationFrame(this.step);
   }

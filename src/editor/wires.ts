@@ -218,6 +218,8 @@ export function stretchWire(points: readonly Point[], end: "first" | "last", to:
   else for (const y of between(to[1], next[1])) paths.push([to, [to[0], y], [next[0], y], ...rest]);
   paths.push([to, [next[0], to[1]], ...rest], [to, [to[0], next[1]], ...rest]);
   if (p.length === 2 && (to[0] === next[0] || to[1] === next[1])) paths.push(...detours(to, next));
-  const best = pick(paths, around);
+  let best = pick(paths, around);
+  // Keeping the shape would connect it to something else, so this looks for a new way.
+  if (cost(best, around) >= 1000) best = pick([best, routeWire(to, p.at(-1)!, around)], around);
   return end === "first" ? best : best.reverse();
 }

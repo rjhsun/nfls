@@ -1,11 +1,12 @@
 /** The parts list on the left and the properties below it. */
 import {
-  BUILTIN_LIBRARY, describeInverted, formatQuantity, invertedPins, isParamName, isPort, parseQuantity, PROBE_COLORS, quantityExample, referenceIn, renamePart, replaceReferences,
+  BUILTIN_LIBRARY, describeInverted, formatQuantity, invertedPins, isColor, isParamName, isPort, lampColor, PALETTE, parseQuantity, quantityExample, referenceIn, renamePart, replaceReferences,
   settingsOf, whyNoReference, type Find, type Library, type ParamDef, type SchematicView,
 } from "../src/index.ts";
 import { escape, thumbnail } from "./draw.ts";
 import { CATEGORIES, partLabel, type Family } from "./parts.ts";
 import type { Sheet } from "./sheet.ts";
+import { shownColor } from "./theme.ts";
 
 const PARAM_LABELS: Record<string, string> = { initial: "Starts at", frequency: "Frequency", duty: "Duty cycle", delay: "Delay", color: "Color", name: "Name", radix: "Radix", bits: "Width (bits)", inputs: "Inputs", ideal: "Ideal", setup: "Setup time", hold: "Hold time", settle: "Settling time", edge: "Clock edge", enable: "Enable", set: "Set", clear: "Clear" };
 
@@ -150,7 +151,7 @@ export function refill(el: HTMLElement, html: string): void {
     const focused = el.querySelector<HTMLElement>("[data-key]:focus-within")?.dataset.key;
     el.innerHTML = html;
     // A switch that shows or hides other settings keeps the focus.
-    if (focused) el.querySelector<HTMLElement>(`[data-key="${CSS.escape(focused)}"] input[type=checkbox]`)?.focus();
+    if (focused) el.querySelector<HTMLElement>(`[data-key="${CSS.escape(focused)}"] input:is([type=checkbox], :checked)`)?.focus();
     return;
   }
   now.forEach((n, i) => {
@@ -212,6 +213,8 @@ export class Properties {
     if (count > 1) return `<p class="none">${count} items selected</p>`;
     if (wires.size) return '<p class="ptype"><b>Wire</b></p>';
     const field = (key: string, label: string, control: string) => `<label data-key="${escape(key)}"><span>${escape(label)}</span>${control}</label>`;
+    // A group of buttons can't be inside a label.
+    const colors = (key: string, name: string, control: string) => `<div class="field" data-key="${escape(key)}"><span>${escape(name)}</span><div class="colors" role="radiogroup" aria-label="${escape(name)}">${control}</div></div>`;
     const text = (value: unknown, wrong = false) => `<input autocomplete="off"${wrong ? ' class="wrong"' : ""} value="${escape(value)}">`;
     if (labels.size) {
       const label = doc.schematic.labels[[...labels][0]!];
@@ -230,6 +233,11 @@ export class Properties {
     const isOn = (name: string) => (inst.params[name] ?? settings.find((d) => d.name === name)?.default) === 1;
     for (const def of settings) {
       if (def.unless && isOn(def.unless)) continue;
+      if (def.type === "color") {
+        const color = inst.params[def.name];
+        html += colors(`param:${def.name}`, PARAM_LABELS[def.name] ?? def.name, swatches(isColor(color) ? color : String(def.default), component?.builtin?.kind === "lamp" ? lampColor : shownColor));
+        continue;
+      }
       html += field(`param:${def.name}`, own ? def.name : (PARAM_LABELS[def.name] ?? def.name), control(def, inst.params[def.name] ?? def.default, (v) => {
         const name = referenceIn(inst.params[def.name]);
         return text(v, name !== undefined && whyNoReference(def, name, doc.component.params ?? [], component?.builtin?.kind) !== undefined);
@@ -310,7 +318,7 @@ export class Properties {
       (p, i) => `<div class="own">
         <span data-key="own-name:${i}"><input autocomplete="off" aria-label="Name of ${escape(p.name)}" value="${escape(p.name)}"></span>
         <span data-key="own-value:${i}"><input autocomplete="off" aria-label="Default of ${escape(p.name)}" value="${escape(formatQuantity(p.default as number, p.unit))}"></span>
-        <button data-remove="${i}" title="Remove ${escape(p.name)}" aria-label="Remove ${escape(p.name)}">\u00d7</button></div>`,
+        <button class="x" data-remove="${i}" title="Remove ${escape(p.name)}" aria-label="Remove ${escape(p.name)}">\u00d7</button></div>`,
     );
     const about = '<p class="about">To use a parameter, type its name as a value, such as the delay of a gate. These values are the defaults. Each placed copy of this component can have its own.</p>';
     return `<p class="none">Nothing selected</p>${params.length ? `<p class="ptype"><b>Parameters of this component</b></p>${rows.join("")}${about}` : ""}<button class="link" data-add>Add a parameter</button>`;
@@ -384,9 +392,14 @@ export class Properties {
 }
 
 function control(def: ParamDef, value: unknown, text: (v: unknown) => string): string {
-  if (def.type === "color") return `<input type="color" value="${escape(value)}" list="probe-colors"><datalist id="probe-colors">${PROBE_COLORS.map((c) => `<option value="${c}">`).join("")}</datalist>`;
   if (def.type === "switch") return `<input type="checkbox"${value === 1 ? " checked" : ""}>`;
   if (def.type === "choice") return `<select>${def.options!.map((o) => `<option${o === value ? " selected" : ""}>${escape(o)}</option>`).join("")}</select>`;
   if (def.type === "integer" && def.min === 0 && def.max === 1) return `<select><option${value === 0 ? " selected" : ""}>0</option><option${value === 1 ? " selected" : ""}>1</option></select>`;
   return text(typeof value === "number" ? formatQuantity(value, def.unit) : (referenceIn(value as string) ?? value));
+}
+
+/** The palette, and the color of an older file that isn't in it. `shown` is how the sheet draws a color. */
+function swatches(color: string, shown: (color: string) => string): string {
+  const all = PALETTE.some((c) => c.color === color) ? PALETTE : [...PALETTE, { name: "Color from the file", color }];
+  return all.map((c) => `<input type="radio" name="color" value="${c.color}" title="${c.name}" aria-label="${c.name}" style="--color:${shown(c.color)}"${c.color === color ? " checked" : ""}>`).join("");
 }

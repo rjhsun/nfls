@@ -22,7 +22,7 @@ const enabled = (kind: string): Family["versions"] => [[`${kind}_en`, "Enable"],
 export const CATEGORIES: { folder: string; label: string; entries: Entry[] }[] = [
   { folder: "power", label: "Power", entries: ["vdd", "gnd"] },
   { folder: "sources", label: "Sources", entries: ["toggle", "pulse"] },
-  { folder: "probes", label: "Probes", entries: ["lamp", "wave_probe", "bus_decoder"] },
+  { folder: "probes", label: "Probes", entries: ["lamp", "wave_probe", "bus_probe", "bus_decoder"] },
   { folder: "gates", label: "Gates", entries: ["not", "buffer", ...["and", "nand", "or", "nor", "xor", "xnor"].map(gate)] },
   { folder: "transistors", label: "Transistors", entries: ["nmos", "pmos"] },
   { folder: "muxes", label: "Multiplexers", entries: ["mux2", "mux3", "mux4", "mux_n"] },
@@ -42,7 +42,7 @@ export const CATEGORIES: { folder: string; label: string; entries: Entry[] }[] =
 /** What people call the parts. Others are just their name in capitals. */
 const LABELS: Record<string, string> = {
   not: "INV", buffer: "BUF", bus_decoder: "Bus decoder", mux_n: "MUX, any size",
-  toggle: "Toggle input", pulse: "Pulse input", lamp: "Lamp", wave_probe: "Waveform", pin_in: "Input pin", pin_out: "Output pin", pin_inout: "Two-way pin",
+  toggle: "Toggle input", pulse: "Pulse input", lamp: "Lamp", wave_probe: "Waveform", bus_probe: "Bus probe", pin_in: "Input pin", pin_out: "Output pin", pin_inout: "Two-way pin",
 };
 for (const { label, versions } of CATEGORIES.flatMap((c) => c.entries).filter((e) => typeof e !== "string")) {
   for (const [kind, version] of versions) {

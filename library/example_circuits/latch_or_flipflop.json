@@ -16,9 +16,9 @@
       { "id": "U1", "of": "builtin/d_latch", "x": 30, "y": 7, "rot": 0, "mirror": false, "params": {} },
       { "id": "U2", "of": "builtin/dff", "x": 30, "y": 15, "rot": 0, "mirror": false, "params": {} },
       { "id": "CLK", "of": "builtin/wave_probe", "x": 11, "y": -2, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
-      { "id": "D", "of": "builtin/wave_probe", "x": 15, "y": 2, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
-      { "id": "LATCH", "of": "builtin/wave_probe", "x": 37, "y": 6, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
-      { "id": "FLIPFLOP", "of": "builtin/wave_probe", "x": 37, "y": 14, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } }
+      { "id": "D", "of": "builtin/wave_probe", "x": 15, "y": 2, "rot": 0, "mirror": false, "params": { "color": "#cc4246" } },
+      { "id": "LATCH", "of": "builtin/wave_probe", "x": 37, "y": 6, "rot": 0, "mirror": false, "params": { "color": "#00500c" } },
+      { "id": "FLIPFLOP", "of": "builtin/wave_probe", "x": 37, "y": 14, "rot": 0, "mirror": false, "params": { "color": "#be8900" } }
     ],
     "wires": [
       { "points": [[6, 6], [13, 6]] },

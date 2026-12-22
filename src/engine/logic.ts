@@ -372,7 +372,7 @@ export function pinsOfKind(kind: string, params: Readonly<Record<string, ParamVa
   const behavior = behaviorOf(kind, params);
   if (behavior) return [...behavior.inputs, ...behavior.outputs];
   // The highest bit comes first, as in a written number.
-  if (kind === "bus_decoder") {
+  if (kind === "bus_decoder" || kind === "bus_probe") {
     const bits = sizeOf(kind, params)!;
     return Array.from({ length: bits }, (_, i) => `D${bits - 1 - i}`);
   }

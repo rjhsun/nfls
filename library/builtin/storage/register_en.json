@@ -18,7 +18,7 @@
     "shapes": [
       { "type": "rect", "x": -3, "y": -2, "w": 6, "h": 8 },
       { "type": "line", "points": [[-4, -1], [-3, -1]] },
-      { "type": "line", "points": [[-3, -1.4], [-2.4, -1], [-3, -0.6]] },
+      { "type": "line", "points": [[-3, -1.5], [-2.4, -1], [-3, -0.5]] },
       { "type": "line", "points": [[-4, 0], [-3, 0]] },
       { "type": "text", "x": -2.7, "y": 0, "text": "EN", "size": 0.8, "align": "left" },
       { "type": "line", "points": [[-4, 2], [-3, 2]] },

@@ -13,9 +13,9 @@
       { "type": "line", "points": [[-2, 1], [-1, 1]] },
       { "type": "line", "points": [[1, 0], [2, 0]] },
       { "type": "line", "points": [[0, 3], [0, 2.5]] },
-      { "type": "text", "x": -0.8, "y": -1, "text": "0", "size": 1, "align": "left" },
-      { "type": "text", "x": -0.8, "y": 1, "text": "1", "size": 1, "align": "left" },
-      { "type": "text", "x": 0, "y": 1.9, "text": "S", "size": 0.8, "align": "center" }
+      { "type": "text", "x": -0.7, "y": -1, "text": "0", "size": 1, "align": "left" },
+      { "type": "text", "x": -0.7, "y": 1, "text": "1", "size": 1, "align": "left" },
+      { "type": "text", "x": 0, "y": 1.9, "text": "S", "size": 0.7, "align": "center" }
     ],
     "pins": [
       { "name": "D0", "dir": "in", "x": -2, "y": -1 },

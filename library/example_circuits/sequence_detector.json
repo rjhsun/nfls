@@ -16,7 +16,7 @@
       { "id": "GND", "of": "builtin/gnd", "x": 15, "y": 9, "rot": 0, "mirror": false, "params": {} },
       { "id": "U1", "of": "./my_counter4", "x": 18, "y": 6, "rot": 0, "mirror": false, "params": {} },
       { "id": "U2", "of": "builtin/xor2", "x": 46, "y": 8, "rot": 0, "mirror": false, "params": {} },
-      { "id": "X", "of": "builtin/wave_probe", "x": 58, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "X", "of": "builtin/wave_probe", "x": 58, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#cc4246" } },
       { "id": "U3", "of": "builtin/not", "x": 16, "y": 24, "rot": 0, "mirror": false, "params": {} },
       { "id": "U4", "of": "builtin/and2", "x": 28, "y": 25, "rot": 0, "mirror": false, "params": {} },
       { "id": "U5", "of": "builtin/not", "x": 16, "y": 33, "rot": 0, "mirror": false, "params": {} },
@@ -26,7 +26,7 @@
       { "id": "S1", "of": "builtin/dff", "x": 65, "y": 28, "rot": 0, "mirror": false, "params": {} },
       { "id": "S0", "of": "builtin/dff", "x": 65, "y": 37, "rot": 0, "mirror": false, "params": {} },
       { "id": "U9", "of": "builtin/and2", "x": 80, "y": 28, "rot": 0, "mirror": false, "params": {} },
-      { "id": "FOUND", "of": "builtin/wave_probe", "x": 88, "y": 28, "rot": 0, "mirror": false, "params": { "color": "#15803d" } }
+      { "id": "FOUND", "of": "builtin/wave_probe", "x": 88, "y": 28, "rot": 0, "mirror": false, "params": { "color": "#00500c" } }
     ],
     "wires": [
       { "points": [[6, 7], [11, 7]] },

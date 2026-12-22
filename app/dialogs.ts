@@ -113,6 +113,7 @@ export const showKeys = (): Promise<string> =>
   open(`<h2>Keys and mouse</h2><table>${[
     ["Click or drag a part", "Place it on the sheet"],
     ["Drag from a pin", "Draw a wire"],
+    ["Drag the loose end of a wire", "Connect it to a pin or a wire"],
     ["W", "Start the wire tool. Click to begin and to add corners"],
     ["L", "Name a wire. Wires with the same name are connected"],
     ["R, M", "Rotate or mirror the selection"],

@@ -1,6 +1,6 @@
 /** Checks what the waveform viewer gets to draw. */
 import { describe, expect, test } from "vitest";
-import { Trace, type Value } from "../src/index.ts";
+import { busPieces, Trace, type Value } from "../src/index.ts";
 
 describe("drawing a recording", () => {
   const record = (...changes: [number, Value][]) => {
@@ -19,6 +19,15 @@ describe("drawing a recording", () => {
 
   test("a change too short to see still shows", () => {
     expect(record([0, 0], [10, 1], [11, 0]).pieces(0, 100, 5)).toEqual([{ from: 0, to: 10, value: 0 }, { from: 10, to: 15, value: "busy" }, { from: 15, to: 100, value: 0 }]);
+  });
+
+  test("a bus has a new value when any of its wires changes", () => {
+    const [high, low] = [record([0, 0], [20, 1]), record([5, 1], [10, 0], [20, 1], [40, 0], [41, 1])];
+    // It starts where both wires have a value.
+    expect(busPieces([high, low], 0, 60, 2)).toEqual([
+      { from: 5, to: 10, value: [0, 1] }, { from: 10, to: 20, value: [0, 0] }, { from: 20, to: 40, value: [1, 1] }, { from: 40, to: 42, value: "busy" }, { from: 42, to: 60, value: [1, 1] },
+    ]);
+    expect(busPieces([high, record()], 0, 60, 2)).toEqual([]);
   });
 
   test("a fast clock becomes one block, and the pieces never leave a hole", () => {

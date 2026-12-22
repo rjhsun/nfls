@@ -1,17 +1,17 @@
 {
   "format": 1,
   "name": "lamp",
-  "description": "A light, like an LED. It is on when the wire is 1.",
+  "description": "A light, like an LED. It is on when the wire is 1. The color is adjustable.",
   "builtin": {
     "kind": "lamp",
-    "params": []
+    "params": [
+      { "name": "color", "type": "color", "default": "#be8900" }
+    ]
   },
   "symbol": {
     "shapes": [
-      { "type": "line", "points": [[0, 0], [2, 0]] },
-      { "type": "circle", "x": 3, "y": 0, "r": 1 },
-      { "type": "line", "points": [[2.3, -0.7], [3.7, 0.7]] },
-      { "type": "line", "points": [[2.3, 0.7], [3.7, -0.7]] }
+      { "type": "line", "points": [[0, 0], [1, 0]] },
+      { "type": "circle", "x": 2, "y": 0, "r": 1 }
     ],
     "pins": [
       { "name": "A", "dir": "in", "x": 0, "y": 0 }

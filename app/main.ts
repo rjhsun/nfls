@@ -121,7 +121,7 @@ const waves = new Waves($("#waves"), () => showWaves(false), (run, time) => shee
 function showWaves(on: boolean): void {
   waves.hidden = !on;
   refresh();
-  say(on ? "Waveforms are shown for every waveform probe." : "Waveforms are hidden. Choose View > Waveforms to show them.");
+  say(on ? "Waveforms are shown for every waveform and bus probe." : "Waveforms are hidden. Choose View > Waveforms to show them.");
 }
 
 /** Says so if one of these parts can't be placed here. */

@@ -17,9 +17,9 @@
       { "id": "U1", "of": "builtin/dff_aclr", "x": 30, "y": 8, "rot": 0, "mirror": false, "params": {} },
       { "id": "U2", "of": "builtin/dff_sclr", "x": 30, "y": 20, "rot": 0, "mirror": false, "params": {} },
       { "id": "CLK", "of": "builtin/wave_probe", "x": 11, "y": 0, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
-      { "id": "CLR", "of": "builtin/wave_probe", "x": 13, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
-      { "id": "ASYNC", "of": "builtin/wave_probe", "x": 37, "y": 7, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
-      { "id": "SYNC", "of": "builtin/wave_probe", "x": 37, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } }
+      { "id": "CLR", "of": "builtin/wave_probe", "x": 13, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#cc4246" } },
+      { "id": "ASYNC", "of": "builtin/wave_probe", "x": 37, "y": 7, "rot": 0, "mirror": false, "params": { "color": "#00500c" } },
+      { "id": "SYNC", "of": "builtin/wave_probe", "x": 37, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#be8900" } }
     ],
     "wires": [
       { "points": [[23, 5], [23, 7]] },

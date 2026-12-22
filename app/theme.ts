@@ -1,5 +1,5 @@
 /** Light or dark colors. The colors themselves are in style.css. */
-import { isColor, PROBE_COLORS } from "../src/index.ts";
+import { brightColor, isColor, PALETTE } from "../src/index.ts";
 import { readSetting, writeSetting } from "./storage.ts";
 
 const THEME = "nfls.theme";
@@ -47,11 +47,12 @@ function luminance(rgb: number[]): number {
   return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
 }
 
-/** A probe's color as it is shown. In dark mode, one that is too dark to see gets lighter. The file keeps the one that was picked. */
+/** A probe's color as it is shown. Dark mode has brighter ones. A color from outside the palette gets lighter if it is too dark to see. */
 export function shownColor(color: string): string {
   // A file can hold any text here, and this ends up in the page's styles.
-  if (!isColor(color)) return PROBE_COLORS[0]!;
+  if (!isColor(color)) return shownColor(PALETTE[0]!.color);
   if (!isDark()) return color;
+  if (brightColor(color) !== color) return brightColor(color);
   const picked = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
   for (let white = 0; white < 1; white += 0.05) {
     const mixed = picked.map((v) => Math.round(v + (255 - v) * white));

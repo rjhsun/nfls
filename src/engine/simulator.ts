@@ -298,6 +298,7 @@ export class Simulator {
       }
       case "lamp":
       case "bus_decoder":
+      case "bus_probe":
         for (const n of nets) {
           this.recordNet(n);
           this.watchWeak[n] = true;

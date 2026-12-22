@@ -3,6 +3,7 @@
  * wires tidy. None of them breaks a connection by accident: wires stretch when parts move.
  */
 import { symbolOf } from "../model/sized-symbols.ts";
+import { isColor } from "../model/file.ts";
 import { BUILTIN_LIBRARY } from "../model/library.ts";
 import { nearestOnPath, onPath, pointKey, samePoint } from "../model/geometry.ts";
 import { place } from "../model/symbol.ts";
@@ -107,7 +108,7 @@ export const prepare = tidy;
 // ---- Names
 
 const PREFIXES: Record<string, string> = {
-  nmos: "Q", pmos: "Q", toggle: "IN", pulse: "CLK", lamp: "L", wave_probe: "W", pin_in: "P", pin_out: "P", pin_inout: "P", vdd: "VDD", gnd: "GND",
+  nmos: "Q", pmos: "Q", toggle: "IN", pulse: "CLK", lamp: "L", wave_probe: "W", bus_probe: "BUS", pin_in: "P", pin_out: "P", pin_inout: "P", vdd: "VDD", gnd: "GND",
 };
 
 function firstFree(prefix: string, taken: Set<string>, from = 1): string {
@@ -117,9 +118,29 @@ function firstFree(prefix: string, taken: Set<string>, from = 1): string {
 }
 
 export const isPort = (of: string): boolean => of.startsWith(`${BUILTIN_LIBRARY}/pin_`);
+/** True for the parts that have a row in the waveform viewer. */
+export const isProbe = (of: string): boolean => of === `${BUILTIN_LIBRARY}/wave_probe` || of === `${BUILTIN_LIBRARY}/bus_probe`;
 
-/** Colors for waveform probes, chosen to be easy to tell apart on white. */
-export const PROBE_COLORS = ["#1b66c9", "#c2410c", "#15803d", "#a21caf", "#b8860b", "#0e7490", "#be123c", "#4b5563"];
+/**
+ * The colors to pick from. Files hold `color`, which shows on white. `bright` is the same one on a
+ * dark sheet, and the light of a lamp. They also differ in lightness, for people who are color-blind.
+ */
+export const PALETTE: readonly { name: string; color: string; bright: string }[] = [
+  { name: "Blue", color: "#1b66c9", bright: "#76acfa" },
+  { name: "Red", color: "#cc4246", bright: "#f84236" },
+  { name: "Green", color: "#00500c", bright: "#7cf58f" },
+  { name: "Amber", color: "#be8900", bright: "#ffbf00" },
+  { name: "Purple", color: "#541694", bright: "#9b66ff" },
+  { name: "Teal", color: "#009aae", bright: "#72dced" },
+  { name: "Pink", color: "#922462", bright: "#d366a0" },
+];
+const AMBER = PALETTE[3]!;
+
+/** The bright form of a color. One that isn't in the palette stays as it is. */
+export const brightColor = (color: string): string => PALETTE.find((c) => c.color === color)?.bright ?? color;
+
+/** The light of a lamp. */
+export const lampColor = (color: unknown): string => (isColor(color) ? brightColor(color) : AMBER.bright);
 
 /** Gives a new part its name and first settings, so that it doesn't clash with what is there. */
 export function newInstance(of: string, s: SchematicView): Instance {
@@ -130,10 +151,10 @@ export function newInstance(of: string, s: SchematicView): Instance {
     of, x: 0, y: 0, rot: 0, mirror: false, params: {},
   };
   if (isPort(of)) inst.params.name = freePortName(kind === "pin_out" ? "Y" : kind === "pin_in" ? "A" : "IO", s);
-  if (of === `${BUILTIN_LIBRARY}/wave_probe`) {
-    const used = s.instances.filter((i) => i.of === of).map((i) => i.params.color);
+  if (isProbe(of)) {
+    const used = s.instances.filter((i) => isProbe(i.of)).map((i) => i.params.color);
     const count = (c: string) => used.filter((u) => u === c).length;
-    inst.params.color = PROBE_COLORS.reduce((best, c) => (count(c) < count(best) ? c : best));
+    inst.params.color = PALETTE.map((c) => c.color).reduce((best, c) => (count(c) < count(best) ? c : best));
   }
   return inst;
 }
@@ -258,13 +279,31 @@ export function moveWirePiece(s: SchematicView, wire: number, piece: number, by:
   if (piece === points.length - 2 && attached(b)) after.unshift(b);
   const changed: Wire = { points: [...before, slide(a), slide(b), ...after] };
   const wires = s.wires.with(wire, changed);
-  const labels = s.labels.map((l) => {
-    if (!onPath([l.x, l.y], points)) return l;
-    const [x, y] = nearestOnPath([l.x, l.y], changed.points);
+  return finish(repair(s, { ...s, wires, labels: keepLabels(s.labels, points, changed.points) }, find), { ...noSelection(), wires: [changed] }, find);
+}
+
+/** Finds the loose wire end near a point: one that no pin and no other wire touches. */
+export function looseEndAt(s: SchematicView, [x, y]: Point, find: Find): { wire: number; end: "first" | "last"; at: Point } | undefined {
+  const pins = placedPins(s.instances, find);
+  const ends = s.wires.flatMap(({ points }, wire) => [{ wire, end: "first" as const, at: points[0]! }, { wire, end: "last" as const, at: points.at(-1)! }]);
+  return ends.find(({ at }) => Math.hypot(at[0] - x, at[1] - y) < 0.6 && !pins.some((p) => samePoint(p.at, at)) && ends.filter((e) => samePoint(e.at, at)).length === 1);
+}
+
+/** Drags one end of a wire to another place, where it connects to whatever is there. */
+export function moveWireEnd(s: SchematicView, wire: number, end: "first" | "last", to: Point, find: Find): Edited {
+  const { points } = s.wires[wire]!;
+  const { pins, boxes } = surroundings(s, find);
+  const changed: Wire = { points: stretchWire(points, end, to, { wires: s.wires.toSpliced(wire, 1), pins, boxes }) };
+  return finish({ ...s, wires: s.wires.with(wire, changed), labels: keepLabels(s.labels, points, changed.points) }, { ...noSelection(), wires: [changed] }, find);
+}
+
+/** Moves the labels of a wire along when the wire changes shape. */
+const keepLabels = (labels: readonly NetLabel[], old: readonly Point[], now: readonly Point[]): NetLabel[] =>
+  labels.map((l) => {
+    if (!onPath([l.x, l.y], old)) return l;
+    const [x, y] = nearestOnPath([l.x, l.y], now);
     return { ...l, x, y };
   });
-  return finish(repair(s, { ...s, wires, labels }, find), { ...noSelection(), wires: [changed] }, find);
-}
 
 /** Tidies the result of a move and finds the selected wires again, since tidying renumbers them. */
 function finish(s: SchematicView, sel: Omit<Selection, "wires"> & { wires: Wire[] }, find: Find): Edited {
@@ -372,11 +411,11 @@ export function wouldContainItself(ref: string, self: string, find: Find, seen =
   return (find(ref)?.schematic?.instances ?? []).some((i) => wouldContainItself(i.of, self, find, seen));
 }
 
-/** True if a change connected pins that used to be separate. Only looks at parts that were there before. */
-export function connectsMore(before: SchematicView, after: SchematicView, find: Find): boolean {
+/** True if a change connected pins that used to be separate, more often than was `meant`. Only looks at parts that were there before. */
+export function connectsMore(before: SchematicView, after: SchematicView, find: Find, meant = 0): boolean {
   const count = (s: SchematicView) => {
     const { pinNets } = connectAll(s, find);
     return new Set(before.instances.flatMap((i) => [...(pinNets.get(i.id)?.values() ?? [])])).size;
   };
-  return count(after) < count(before);
+  return count(after) < count(before) - meant;
 }

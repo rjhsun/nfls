@@ -23,6 +23,7 @@ export const REGISTERS: readonly [suffix: string, inputs: readonly string[]][] =
 
 export const SIZES: Readonly<Record<string, SizeDef>> = {
   bus_decoder: bits(4),
+  bus_probe: bits(4),
   mux_n: inputs(8),
   ...Object.fromEntries(SIZED_GATES.map((g) => [`${g}_n`, inputs(5)])),
   ...Object.fromEntries(REGISTERS.map(([suffix]) => [`register${suffix}`, bits(4)])),

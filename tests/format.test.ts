@@ -102,7 +102,7 @@ describe("libraries", () => {
   test("the built-in library loads cleanly, and its symbols have the pins the engine expects", () => {
     const { library, problems } = loadLibrary("builtin", readFolder(BUILTIN_FOLDER));
     expect(problems).toEqual([]);
-    expect(library.entries.size).toBe(83);
+    expect(library.entries.size).toBe(84);
     for (const { component } of library.entries.values()) {
       const kind = component.builtin!.kind;
       expect(component.symbol.pins.map((p) => p.name).sort(), kind).toEqual([...pinsOfKind(kind)!].sort());

@@ -1,6 +1,6 @@
 /** Turns symbols and schematics into SVG text. */
 import {
-  connect, instanceBounds, isPort, MISSING_BOX, place, placedPins, pointKey, splitRef, symbolBounds, symbolOf,
+  connect, instanceBounds, isPort, isProbe, lampColor, MISSING_BOX, place, placedPins, pointKey, splitRef, symbolBounds, symbolOf,
   type Component, type Find, type Instance, type Point, type SchematicView, type Selection, type Shape, type SymbolSelection, type SymbolView,
 } from "../src/index.ts";
 
@@ -31,6 +31,7 @@ function drawShape(s: Exclude<Shape, { type: "text" }>, style: string): string {
 }
 
 type Placement = Pick<Instance, "x" | "y" | "rot" | "mirror">;
+const transformOf = (at: Placement) => `translate(${n(at.x)} ${n(at.y)}) rotate(${at.rot}) scale(${at.mirror ? -1 : 1} 1)`;
 
 /** Text stays upright when its part is turned, so it is placed separately. */
 function drawText(s: Extract<Shape, { type: "text" }>, at: Placement): string {
@@ -46,12 +47,18 @@ function drawText(s: Extract<Shape, { type: "text" }>, at: Placement): string {
   return `<text x="${n(x)}" y="${n(y) + size * 0.35}" font-size="${size}" text-anchor="${anchor}">${escape(s.text)}</text>`;
 }
 
-function drawSymbol(component: Component, at: Placement, color?: string): string {
+/** `color` is the color of a probe's lines. A lamp has the color of its light in `params`. */
+function drawSymbol(component: Component, at: Placement, color?: string, params?: Instance["params"]): string {
+  if (component.builtin?.kind === "lamp") {
+    const { shapes } = component.symbol;
+    const bulb = shapes.map((s) => (s.type === "circle" ? `<circle class="glow" cx="${n(s.x)}" cy="${n(s.y)}" r="${n(s.r) + 5}"/>` : "") + (s.type === "text" ? "" : drawShape(s, ""))).join("");
+    return `<g class="lamp" style="--lamp:${lampColor(params?.color)}" transform="${transformOf(at)}">${bulb}</g>`;
+  }
   const style = color ? ` style="stroke:${escape(color)}"` : "";
   const { shapes } = component.symbol;
   const lines = shapes.map((s) => (s.type === "text" ? "" : drawShape(s, style))).join("");
   const texts = shapes.map((s) => (s.type === "text" ? drawText(s, at) : "")).join("");
-  return `<g transform="translate(${n(at.x)} ${n(at.y)}) rotate(${at.rot}) scale(${at.mirror ? -1 : 1} 1)">${lines}</g>${texts}`;
+  return `<g transform="${transformOf(at)}">${lines}</g>${texts}`;
 }
 
 /** A symbol as the symbol view shows it, with its pins. */
@@ -73,7 +80,9 @@ export function drawSymbolView({ shapes, pins }: SymbolView, sel: SymbolSelectio
 export function thumbnail(component: Component, width: number, height: number): string {
   const [x1, y1, x2, y2] = symbolBounds(component.symbol);
   const top = component.symbol.shapes.some((s) => s.type === "text" && s.y < y1) ? 1.4 : 0.4;
-  const box = [n(x1 - 0.4), n(y1 - top), n(x2 - x1 + 0.8), n(y2 - y1 + top + 0.4)];
+  // A small part gets space around it, so that it doesn't look larger than the others.
+  const [w, h] = [Math.max(n(x2 - x1 + 0.8), width / 0.8), Math.max(n(y2 - y1 + top + 0.4), height / 0.8)];
+  const box = [(n(x1 + x2) - w) / 2, (n(y1 - top + y2 + 0.4) - h) / 2, w, h];
   return `<svg class="thumb" width="${width}" height="${height}" viewBox="${box.join(" ")}" aria-hidden="true">${drawSymbol(component, { x: 0, y: 0, rot: 0, mirror: false })}</svg>`;
 }
 
@@ -96,10 +105,10 @@ function drawInstance(inst: Instance, find: Find, shownColor: (color: string) =>
   const label = isPower ? "" : isPort(inst.of) ? String(inst.params.name ?? "") : inst.id;
   // A user's symbol usually has its own name above the box, so the part's name goes higher.
   const lift = component.symbol.shapes.some((s) => s.type === "text" && s.y < symbolBounds(component.symbol)[1]) && inst.rot === 0 ? 1.8 : 0.6;
-  const color = inst.of === "builtin/wave_probe" && typeof inst.params.color === "string" ? shownColor(inst.params.color) : undefined;
+  const color = isProbe(inst.of) && typeof inst.params.color === "string" ? shownColor(inst.params.color) : undefined;
   // The value of an input or output pin only shows while the simulation runs.
   const spot = VALUE_AT[inst.of];
-  const isBus = inst.of === "builtin/bus_decoder";
+  const isBus = inst.of === "builtin/bus_decoder" || inst.of === "builtin/bus_probe";
   const center = isBus ? (component.symbol.pins[0]!.x + component.symbol.pins.at(-1)!.x) / 2 : 0;
   const [vx, vy] = place(inst, spot ? [spot[0] + center, spot[1]] : [0, 0]);
   // The number in a bus decoder turns with it, so that a long one always fits.
@@ -112,7 +121,7 @@ function drawInstance(inst: Instance, find: Find, shownColor: (color: string) =>
   if (isBus) {
     // Without this, 10 could be two, ten or sixteen.
     const radix = String(inst.params.radix ?? "Hexadecimal");
-    const [tx, ty] = place(inst, [center, -4.5]);
+    const [tx, ty] = place(inst, [center, -4.57]);
     value += `<text class="radix" ${at(tx, ty, 2.5)}>${{ Hexadecimal: "HEX", Decimal: "DEC", "Signed decimal": "SIGNED", Binary: "BIN" }[radix] ?? ""}</text>`;
   }
   if (inst.of === "builtin/nmos" || inst.of === "builtin/pmos") {
@@ -127,7 +136,7 @@ function drawInstance(inst: Instance, find: Find, shownColor: (color: string) =>
     const [x, y] = place(inst, [p.x, p.y]);
     return y === y1 && Math.abs(x - middle) < 1.5;
   });
-  return `${drawSymbol(component, inst, color)}${value}${label ? `<text class="nm"${beside ? ' style="text-anchor:start"' : ""} x="${n(middle) + (beside ? 5 : 0)}" y="${n(y1 - lift) + (beside ? 7 : 0)}">${escape(label)}</text>` : ""}`;
+  return `${drawSymbol(component, inst, color, inst.params)}${value}${label ? `<text class="nm"${beside ? ' style="text-anchor:start"' : ""} x="${n(middle) + (beside ? 5 : 0)}" y="${n(y1 - lift) + (beside ? 7 : 0)}">${escape(label)}</text>` : ""}`;
 }
 
 /** `shownColor` turns the color picked for a probe into the one to draw it with. */

@@ -1,7 +1,7 @@
 /** Checks every built-in part against a separately written description of what it should do. */
 import { describe, expect, test } from "vitest";
 import { CATEGORIES, partLabel } from "../app/parts.ts";
-import { placedPins, RADIXES, readBus, type Value } from "../src/index.ts";
+import { busPieces, placedPins, RADIXES, readBus, sizedSymbol, type Value } from "../src/index.ts";
 import { Bench, combinations, libraries, type Parts } from "./helpers.ts";
 
 const LETTERS = ["A", "B", "C", "D"];
@@ -250,6 +250,23 @@ describe("bus decoder", () => {
     const b = new Bench({ V: ["vdd", { Y: "v" }], G: ["gnd", { Y: "g" }], B: ["bus_decoder", { D4: "v", D3: "g", D2: "v", D1: "v", D0: "g" }, { bits: 5 }] }).run(10);
     const device = b.netlist.devices.find((d) => d.path === "B")!;
     expect(readBus(device.nets.map((n) => b.sim.values[n]!), "Decimal")).toBe("22");
+  });
+
+  test("has the same screen and pins as a bus probe, so that one can take the place of the other", () => {
+    const parts = (kind: string, bits: number) => {
+      const { shapes, pins } = sizedSymbol(kind, { bits })!;
+      return { pins, screen: shapes.find((s) => s.type === "rect" && s.corner) };
+    };
+    for (const n of [1, 4, 16, 64]) expect(parts("bus_probe", n)).toEqual(parts("bus_decoder", n));
+  });
+
+  test("a bus probe records its wires, the highest bit first", () => {
+    const b = new Bench({
+      V: ["vdd", { Y: "v" }], P: ["pulse", { Y: "p" }, { frequency: 10_000_000 }], B: ["bus_probe", { D2: "v", D0: "p" }, { bits: 3 }],
+    }).run(120);
+    const { nets } = b.netlist.devices.find((d) => d.path === "B")!;
+    const pieces = busPieces(nets.map((n) => b.sim.history.get(n)!), 0, 120, 1);
+    expect(pieces).toEqual([{ from: 0, to: 50, value: [1, "Z", 0] }, { from: 50, to: 100, value: [1, "Z", 1] }, { from: 100, to: 120, value: [1, "Z", 0] }]);
   });
 
   test("a radix that doesn't exist is reported, and hexadecimal is used", () => {

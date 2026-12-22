@@ -14,11 +14,11 @@
       { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 4, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
       { "id": "A0", "of": "builtin/wave_probe", "x": 14, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
       { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 8, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
-      { "id": "A1", "of": "builtin/wave_probe", "x": 14, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "A1", "of": "builtin/wave_probe", "x": 14, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#cc4246" } },
       { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 12, "rot": 0, "mirror": false, "params": { "frequency": 250000, "duty": 50, "delay": 0 } },
-      { "id": "B0", "of": "builtin/wave_probe", "x": 14, "y": 12, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "B0", "of": "builtin/wave_probe", "x": 14, "y": 12, "rot": 0, "mirror": false, "params": { "color": "#00500c" } },
       { "id": "P4", "of": "builtin/pulse", "x": 4, "y": 16, "rot": 0, "mirror": false, "params": { "frequency": 125000, "duty": 50, "delay": 0 } },
-      { "id": "B1", "of": "builtin/wave_probe", "x": 14, "y": 16, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "B1", "of": "builtin/wave_probe", "x": 14, "y": 16, "rot": 0, "mirror": false, "params": { "color": "#be8900" } },
       { "id": "A", "of": "builtin/bus_decoder", "x": 7, "y": 28, "rot": 0, "mirror": false, "params": { "bits": 2, "radix": "Decimal" } },
       { "id": "B", "of": "builtin/bus_decoder", "x": 19, "y": 28, "rot": 0, "mirror": false, "params": { "bits": 2, "radix": "Decimal" } },
       { "id": "U1", "of": "builtin/xnor2", "x": 32, "y": 4, "rot": 0, "mirror": false, "params": {} },
@@ -31,9 +31,9 @@
       { "id": "U8", "of": "builtin/and2", "x": 57, "y": 26, "rot": 0, "mirror": false, "params": {} },
       { "id": "U9", "of": "builtin/or2", "x": 69, "y": 19, "rot": 0, "mirror": false, "params": {} },
       { "id": "U10", "of": "builtin/nor2", "x": 69, "y": 33, "rot": 0, "mirror": false, "params": {} },
-      { "id": "EQUAL", "of": "builtin/wave_probe", "x": 77, "y": 7, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } },
-      { "id": "GREATER", "of": "builtin/wave_probe", "x": 77, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#0e7490" } },
-      { "id": "LESS", "of": "builtin/wave_probe", "x": 77, "y": 33, "rot": 0, "mirror": false, "params": { "color": "#be123c" } }
+      { "id": "EQUAL", "of": "builtin/wave_probe", "x": 77, "y": 7, "rot": 0, "mirror": false, "params": { "color": "#541694" } },
+      { "id": "GREATER", "of": "builtin/wave_probe", "x": 77, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#009aae" } },
+      { "id": "LESS", "of": "builtin/wave_probe", "x": 77, "y": 33, "rot": 0, "mirror": false, "params": { "color": "#922462" } }
     ],
     "wires": [
       { "points": [[6, 4], [14, 4]] },

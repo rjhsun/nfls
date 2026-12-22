@@ -1,5 +1,5 @@
-/** The waveform viewer below the sheet: one row for each waveform probe, in the probe's color. */
-import type { SchematicDocument, Trace } from "../src/index.ts";
+/** The waveform viewer below the sheet: one row for each waveform or bus probe, in the probe's color. */
+import { busPieces, isProbe, readBus, type Instance, type Radix, type SchematicDocument, type Trace, type Value } from "../src/index.ts";
 import { escape } from "./draw.ts";
 import type { Run } from "./run.ts";
 import { cssColor, shownColor } from "./theme.ts";
@@ -23,7 +23,9 @@ interface Recording {
 interface Row {
   label: string;
   color: string;
-  trace?: Trace;
+  radix: Radix;
+  /** One for every bit, the highest first. Empty if nothing was recorded. */
+  traces: Trace[];
 }
 
 export class Waves {
@@ -103,12 +105,12 @@ export class Waves {
   /** The probes on the sheet from top to bottom, and then the ones inside other components. */
   private findRows(doc: SchematicDocument): Row[] {
     const { run } = this.recordings.get(doc) ?? {};
-    const own = doc.schematic.instances.filter((i) => i.of === "builtin/wave_probe").sort((a, b) => a.y - b.y || a.x - b.x);
-    const row = (label: string, color: unknown): Row => {
-      const trace = run?.sim.traces.get(label);
-      return { label, color: shownColor(String(color)), ...(trace && { trace }) };
-    };
-    return [...own.map((i) => row(i.id, i.params.color)), ...(run?.probes ?? []).filter((p) => p.path.includes("/")).map((p) => row(p.path, p.color))];
+    const own = doc.schematic.instances.filter((i) => isProbe(i.of)).sort((a, b) => a.y - b.y || a.x - b.x);
+    const recorded = run?.probes ?? [];
+    const row = (label: string, { color, radix }: Instance["params"]): Row => (
+      { label, color: shownColor(String(color)), radix: (radix ?? "Hexadecimal") as Radix, traces: recorded.find((p) => p.path === label)?.traces ?? [] }
+    );
+    return [...own.map((i) => row(i.id, i.params)), ...recorded.filter((p) => p.path.includes("/")).map((p) => row(p.path, p.params))];
   }
 
   // ---- Moving through time
@@ -210,7 +212,7 @@ export class Waves {
     const { from } = this.view(r);
     const perPixel = r.span / width;
     const x = (t: number) => (t - from) / perPixel;
-    rows.forEach((row, i) => row.trace && drawTrace(c, row.trace, row.color, i * ROW, from, Math.min(from + r.span, this.now), perPixel, x));
+    rows.forEach((row, i) => row.traces.length > 0 && drawRow(c, row, i * ROW, from, Math.min(from + r.span, this.now), perPixel, x));
 
     const cursor = this.mouse === undefined ? undefined : from + this.mouse * perPixel;
     if (this.mouse !== undefined) {
@@ -221,8 +223,9 @@ export class Waves {
     this.onMoment(r.run, cursor !== undefined && cursor >= 0 && cursor <= this.now ? cursor : undefined);
     // Without the mouse on the waveforms, the newest values are shown.
     rows.forEach((row, i) => {
-      const text = cursor === undefined ? row.trace?.at(this.now) : cursor <= this.now ? row.trace?.at(cursor) : undefined;
-      if (values[i]!.textContent !== String(text ?? "")) values[i]!.textContent = String(text ?? "");
+      const bits = cursor !== undefined && cursor > this.now ? [] : row.traces.map((trace) => trace.at(cursor ?? this.now));
+      const text = bits.includes(undefined) ? "" : readBus(bits as Value[], row.radix);
+      if (values[i]!.textContent !== text) values[i]!.textContent = values[i]!.title = text;
     });
   }
 
@@ -246,46 +249,63 @@ export class Waves {
   }
 }
 
-function drawTrace(c: CanvasRenderingContext2D, trace: Trace, color: string, top: number, from: number, to: number, perPixel: number, x: (t: number) => number): void {
+function drawRow(c: CanvasRenderingContext2D, { traces, color, radix }: Row, top: number, from: number, to: number, perPixel: number, x: (t: number) => number): void {
   const [high, low] = [top + GAP + 0.5, top + ROW - GAP + 0.5];
-  const pieces = trace.pieces(from, to, 2 * perPixel);
+  const middle = (high + low) / 2;
+  const unknown = cssColor("--undecided");
+  c.font = "11.5px system-ui, sans-serif";
+  c.textAlign = "center";
+  c.textBaseline = "middle";
   c.strokeStyle = c.fillStyle = color;
   c.lineWidth = 1.5;
-  c.beginPath();
+  // The line of a single wire goes on from one piece to the next.
+  const line = new Path2D();
   let before: number | undefined;
-  for (const { from: a, to: b, value } of pieces) {
+  for (const { from: a, to: b, value } of busPieces(traces, from, to, 2 * perPixel)) {
     const [x1, x2] = [x(a), x(b)];
+    const last = before;
+    before = undefined;
     if (value === "busy") {
       // It changed too often to draw every change.
       c.globalAlpha = 0.45;
       c.fillRect(x1, high, Math.max(1, x2 - x1), low - high);
       c.globalAlpha = 1;
-      before = undefined;
-    } else if (value === "X") {
-      c.fillStyle = cssColor("--undecided");
-      c.fillRect(x1, high, x2 - x1, low - high);
-      c.fillStyle = color;
-      if (x2 - x1 > 14) {
-        c.font = "11px system-ui, sans-serif";
-        c.textAlign = "center";
-        c.textBaseline = "middle";
-        c.fillText("X", (x1 + x2) / 2, (high + low) / 2);
-      }
-      before = undefined;
-    } else if (value === "Z") {
-      const y = (high + low) / 2;
+    } else if (value.every((v) => v === "Z")) {
       for (let q = x1; q < x2; q += 7) {
-        c.moveTo(q, y);
-        c.lineTo(Math.min(x2, q + 4), y);
+        line.moveTo(q, middle);
+        line.lineTo(Math.min(x2, q + 4), middle);
       }
-      before = undefined;
+    } else if (value.length === 1 && value[0] !== "X") {
+      before = value[0] === 1 ? high : low;
+      if (last === undefined) line.moveTo(x1, before);
+      else line.lineTo(x1, before);
+      line.lineTo(x2, before);
     } else {
-      const y = value === 1 ? high : low;
-      if (before === undefined) c.moveTo(x1, y);
-      else c.lineTo(x1, y);
-      c.lineTo(x2, y);
-      before = y;
+      const isBus = value.length > 1;
+      if (value.some((v) => v === "X" || v === "Z")) {
+        c.fillStyle = unknown;
+        c.fill(box(x1, x2, isBus && a > from, isBus && b < to, true));
+        c.fillStyle = color;
+      }
+      if (isBus) line.addPath(box(x1, x2, a > from, b < to, false));
+      // A value that doesn't fit can still be read at the mouse.
+      const text = x2 - x1 > 14 ? readBus(value, radix) : "";
+      if (text && c.measureText(text).width + 8 < x2 - x1) c.fillText(text, (x1 + x2) / 2, middle + 0.5);
     }
   }
-  c.stroke();
+  c.stroke(line);
+
+  /** The box around one value. An end is a point where the value changes, and open where the drawing stops. */
+  function box(x1: number, x2: number, left: boolean, right: boolean, filled: boolean): Path2D {
+    const path = new Path2D();
+    const slope = Math.min(3, (x2 - x1) / 2);
+    for (const y of [high, low]) {
+      path.moveTo(x1, middle);
+      if (filled && !left) path.lineTo(x1, y);
+      path[left || filled ? "lineTo" : "moveTo"](x1 + (left ? slope : 0), y);
+      path.lineTo(x2 - (right ? slope : 0), y);
+      if (right || filled) path.lineTo(x2, middle);
+    }
+    return path;
+  }
 }

@@ -14,17 +14,17 @@
       { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 4, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
       { "id": "S0", "of": "builtin/wave_probe", "x": 14, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
       { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 8, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
-      { "id": "S1", "of": "builtin/wave_probe", "x": 14, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "S1", "of": "builtin/wave_probe", "x": 14, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#cc4246" } },
       { "id": "U5", "of": "builtin/not", "x": 12, "y": 14, "rot": 0, "mirror": false, "params": {} },
       { "id": "U6", "of": "builtin/not", "x": 12, "y": 19, "rot": 0, "mirror": false, "params": {} },
       { "id": "U1", "of": "builtin/and2", "x": 32, "y": 3, "rot": 0, "mirror": false, "params": {} },
-      { "id": "Y0", "of": "builtin/wave_probe", "x": 39, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "Y0", "of": "builtin/wave_probe", "x": 39, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#00500c" } },
       { "id": "U2", "of": "builtin/and2", "x": 32, "y": 9, "rot": 0, "mirror": false, "params": {} },
-      { "id": "Y1", "of": "builtin/wave_probe", "x": 39, "y": 9, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "Y1", "of": "builtin/wave_probe", "x": 39, "y": 9, "rot": 0, "mirror": false, "params": { "color": "#be8900" } },
       { "id": "U3", "of": "builtin/and2", "x": 32, "y": 15, "rot": 0, "mirror": false, "params": {} },
-      { "id": "Y2", "of": "builtin/wave_probe", "x": 39, "y": 15, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } },
+      { "id": "Y2", "of": "builtin/wave_probe", "x": 39, "y": 15, "rot": 0, "mirror": false, "params": { "color": "#541694" } },
       { "id": "U4", "of": "builtin/and2", "x": 32, "y": 21, "rot": 0, "mirror": false, "params": {} },
-      { "id": "Y3", "of": "builtin/wave_probe", "x": 39, "y": 21, "rot": 0, "mirror": false, "params": { "color": "#0e7490" } }
+      { "id": "Y3", "of": "builtin/wave_probe", "x": 39, "y": 21, "rot": 0, "mirror": false, "params": { "color": "#009aae" } }
     ],
     "wires": [
       { "points": [[6, 4], [14, 4]] },

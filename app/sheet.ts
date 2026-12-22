@@ -1,6 +1,6 @@
 /** The drawing area: shows the open schematic and turns mouse actions into changes. */
 import {
-  addWire, around, BUILTIN_LIBRARY, connectsMore, copySelection, deleteSelection, EMPTY, insert, instanceBounds, moveAll, moveSelection, moveWirePiece,
+  addWire, around, BUILTIN_LIBRARY, connectsMore, copySelection, deleteSelection, EMPTY, insert, instanceBounds, looseEndAt, moveAll, moveSelection, moveWireEnd, moveWirePiece,
   nearestOnPath, newInstance, noSelection, onPath, placedPins, routeWire, samePoint, selectionSize, shift, simplify, surroundings,
   type Direction, type Edited, type Find, type Motion, type NetLabel, type Point, type SchematicDocument, type SchematicView, type Selection,
 } from "../src/index.ts";
@@ -15,7 +15,7 @@ export type Tool = "select" | "wire" | "label" | "place";
 type Drag =
   | { kind: "band"; from: Point; before: Selection }
   | { kind: "wire"; from: Point }
-  | { kind: "move"; from: Point; before: SchematicView; selection: Selection; piece?: { wire: number; index: number }; result?: Edited; at?: Point };
+  | { kind: "move"; from: Point; before: SchematicView; selection: Selection; piece?: { wire: number; index: number }; end?: { wire: number; end: "first" | "last"; at: Point }; result?: Edited; at?: Point };
 
 /** What sheet actions report back to the rest of the page. */
 export interface SheetEvents {
@@ -116,7 +116,12 @@ export class Sheet extends Viewport {
     }
     if (!this.run && (!this.drag || this.drag.kind === "wire")) {
       const pin = this.tool === "select" || this.tool === "wire" ? this.pinAt(this.mouse) : undefined;
-      if (pin) out += `<circle class="hov" cx="${pin.at[0] * GRID}" cy="${pin.at[1] * GRID}" r="4"/>`;
+      const at = pin?.at ?? (this.tool === "select" ? this.looseEnd()?.at : undefined);
+      if (at) out += `<circle class="hov" cx="${at[0] * GRID}" cy="${at[1] * GRID}" r="4"/>`;
+    }
+    if (this.drag?.kind === "move" && this.drag.end && this.drag.at) {
+      const { at, ends } = this.target(this.drag.end.wire);
+      if (ends) out += `<circle class="hov" cx="${at[0] * GRID}" cy="${at[1] * GRID}" r="4"/>`;
     }
     this.overlay.innerHTML = out;
   }
@@ -240,11 +245,12 @@ export class Sheet extends Viewport {
     if (this.doc && selectionSize(this.selection) > 0) this.commit(moveSelection(this.doc.schematic, this.selection, m, this.find));
   }
 
-  private commit({ schematic, selection }: Edited): void {
+  /** `meant` says how many things the change is supposed to connect. */
+  private commit({ schematic, selection }: Edited, meant = 0): void {
     const before = this.doc!.schematic;
     this.doc!.edit(schematic);
     this.selection = selection;
-    if (connectsMore(before, schematic, this.find)) this.events.status("That move also connected separate wires. Press Ctrl+Z to undo it.");
+    if (connectsMore(before, schematic, this.find, meant)) this.events.status("That move also connected separate wires. Press Ctrl+Z to undo it.");
     this.changed();
   }
 
@@ -302,6 +308,13 @@ export class Sheet extends Viewport {
     return placedPins(this.doc.schematic.instances, this.find).find((p) => Math.hypot(p.at[0] - x, p.at[1] - y) < 0.6);
   }
 
+  /** The loose end of a wire at the mouse. Dragging it changes only that wire, so not while more is selected with it. */
+  private looseEnd() {
+    const { schematic } = this.doc!;
+    const end = this.labelAt(this.mouse) < 0 ? looseEndAt(schematic, this.mouse, this.find) : undefined;
+    return end && !(this.selection.wires.has(end.wire) && selectionSize(this.selection) > 1) ? end : undefined;
+  }
+
   private wireAt(p: Point): number {
     let best = -1;
     let distance = 0.5;
@@ -331,12 +344,12 @@ export class Sheet extends Viewport {
     );
   }
 
-  /** Where a wire would end if the mouse were clicked now. */
-  private target(): { at: Point; direction?: Direction; ends: boolean } {
+  /** Where a wire would end if the mouse were clicked now. `own` is a wire that doesn't count. */
+  private target(own?: number): { at: Point; direction?: Direction; ends: boolean } {
     const pin = this.pinAt(this.mouse);
     if (pin) return { at: pin.at, direction: pin.direction, ends: true };
     const at = this.snapped();
-    return { at, ends: this.doc!.schematic.wires.some((w) => onPath(at, w.points)) };
+    return { at, ends: this.doc!.schematic.wires.some((w, i) => i !== own && onPath(at, w.points)) };
   }
 
   private wipPath(to: { at: Point; direction?: Direction }): Point[] {
@@ -376,8 +389,9 @@ export class Sheet extends Viewport {
     const { schematic } = this.doc!;
     const sel = this.selection;
     const label = this.labelAt(this.mouse);
-    const part = label < 0 ? this.partAt(this.mouse) : undefined;
-    const wire = label < 0 && part === undefined ? this.wireAt(this.mouse) : -1;
+    const end = add ? undefined : this.looseEnd();
+    const part = label < 0 && !end ? this.partAt(this.mouse) : undefined;
+    const wire = end?.wire ?? (label < 0 && part === undefined ? this.wireAt(this.mouse) : -1);
     if (label < 0 && part === undefined && wire < 0) {
       this.drag = { kind: "band", from: this.mouse, before: add ? sel : noSelection() };
       if (!add) this.selection = noSelection();
@@ -392,7 +406,8 @@ export class Sheet extends Viewport {
       this.selection = { ...noSelection(), ...(label >= 0 ? { labels: new Set([label]) } : part !== undefined ? { parts: new Set([part]) } : { wires: new Set([wire]) }) };
     }
     const drag: Drag = { kind: "move", from: this.snapped(), before: schematic, selection: this.selection };
-    if (wire >= 0 && selectionSize(this.selection) === 1) {
+    if (end) drag.end = end;
+    else if (wire >= 0 && selectionSize(this.selection) === 1) {
       // A wire on its own is reshaped by dragging one of its straight pieces.
       const { points } = schematic.wires[wire]!;
       const near = (i: number) => {
@@ -411,12 +426,13 @@ export class Sheet extends Viewport {
     this.events.mouse(this.snapped());
     const { drag } = this;
     if (drag?.kind === "move") {
-      const at = this.snapped();
+      const at = drag.end ? this.target().at : this.snapped();
       // Working out the wires again is slow, and nothing changes until the next grid point.
       if (drag.at && samePoint(at, drag.at)) return;
       drag.at = at;
       const [dx, dy] = [at[0] - drag.from[0], at[1] - drag.from[1]];
-      if (dx === 0 && dy === 0) drag.result = undefined;
+      if (drag.end) drag.result = samePoint(at, drag.end.at) ? undefined : moveWireEnd(drag.before, drag.end.wire, drag.end.end, at, this.find);
+      else if (dx === 0 && dy === 0) drag.result = undefined;
       else if (drag.piece) {
         const points = drag.before.wires[drag.piece.wire]!.points;
         const horizontal = points[drag.piece.index]![1] === points[drag.piece.index + 1]![1];
@@ -441,7 +457,7 @@ export class Sheet extends Viewport {
     const { drag } = this;
     this.drag = undefined;
     if (!drag || !this.doc || this.run) return;
-    if (drag.kind === "move" && drag.result) return this.commit(drag.result);
+    if (drag.kind === "move" && drag.result) return this.commit(drag.result, drag.end ? 1 : 0);
     if (drag.kind === "band") {
       this.selection = this.inBand(drag.from, this.mouse, drag.before);
       return this.changed();

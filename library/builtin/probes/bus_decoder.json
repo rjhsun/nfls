@@ -14,13 +14,13 @@
       { "type": "rect", "x": -3, "y": -5, "w": 5, "h": 4 },
       { "type": "rect", "x": -2.65, "y": -4.15, "w": 4.3, "h": 1.9, "corner": 0.4 },
       { "type": "line", "points": [[-2, 0], [-2, -1]] },
-      { "type": "text", "x": -2, "y": -1.6, "text": "3", "size": 0.6, "align": "center" },
+      { "type": "text", "x": -2, "y": -1.6, "text": "3", "size": 0.7, "align": "center" },
       { "type": "line", "points": [[-1, 0], [-1, -1]] },
-      { "type": "text", "x": -1, "y": -1.6, "text": "2", "size": 0.6, "align": "center" },
+      { "type": "text", "x": -1, "y": -1.6, "text": "2", "size": 0.7, "align": "center" },
       { "type": "line", "points": [[0, 0], [0, -1]] },
-      { "type": "text", "x": 0, "y": -1.6, "text": "1", "size": 0.6, "align": "center" },
+      { "type": "text", "x": 0, "y": -1.6, "text": "1", "size": 0.7, "align": "center" },
       { "type": "line", "points": [[1, 0], [1, -1]] },
-      { "type": "text", "x": 1, "y": -1.6, "text": "0", "size": 0.6, "align": "center" }
+      { "type": "text", "x": 1, "y": -1.6, "text": "0", "size": 0.7, "align": "center" }
     ],
     "pins": [
       { "name": "D3", "dir": "in", "x": -2, "y": 0 },

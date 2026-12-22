@@ -19,10 +19,10 @@
       { "id": "U2", "of": "builtin/xor2", "x": 44, "y": 3, "rot": 0, "mirror": false, "params": {} },
       { "id": "G0", "of": "builtin/wave_probe", "x": 54, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
       { "id": "U3", "of": "builtin/xor2", "x": 44, "y": 9, "rot": 0, "mirror": false, "params": {} },
-      { "id": "G1", "of": "builtin/wave_probe", "x": 54, "y": 9, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "G1", "of": "builtin/wave_probe", "x": 54, "y": 9, "rot": 0, "mirror": false, "params": { "color": "#cc4246" } },
       { "id": "U4", "of": "builtin/xor2", "x": 44, "y": 15, "rot": 0, "mirror": false, "params": {} },
-      { "id": "G2", "of": "builtin/wave_probe", "x": 54, "y": 15, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
-      { "id": "G3", "of": "builtin/wave_probe", "x": 54, "y": 21, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } }
+      { "id": "G2", "of": "builtin/wave_probe", "x": 54, "y": 15, "rot": 0, "mirror": false, "params": { "color": "#00500c" } },
+      { "id": "G3", "of": "builtin/wave_probe", "x": 54, "y": 21, "rot": 0, "mirror": false, "params": { "color": "#be8900" } }
     ],
     "wires": [
       { "points": [[6, 7], [17, 7]] },

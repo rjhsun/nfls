@@ -1,10 +1,10 @@
 import type { Value } from "./logic.ts";
 
-/** A stretch of time in which a wire kept one value, or changed too often to draw. */
-export interface TracePiece {
+/** A stretch of time in which a wire or a bus kept one value, or changed too often to draw. */
+export interface TracePiece<V = Value> {
   from: number;
   to: number;
-  value: Value | "busy";
+  value: V | "busy";
 }
 
 /** The history of one wire, stored as the moments when it changed. */
@@ -46,30 +46,38 @@ export class Trace {
     return low - 1;
   }
 
-  /**
-   * What to draw between two moments, when anything shorter than `step` is too small to see.
-   * The work depends on how many steps fit, not on how often the wire changed.
-   */
+  /** What to draw between two moments. See `busPieces`. */
   pieces(from: number, to: number, step: number): TracePiece[] {
-    const { times, values } = this;
-    const out: TracePiece[] = [];
-    let i = Math.max(0, this.indexAt(from));
-    let t = Math.max(from, times[i] ?? to);
-    while (t < to) {
-      const end = Math.min(to, times[i + 1] ?? to);
-      if (end - t >= step || end === to) {
-        out.push({ from: t, to: end, value: values[i]! });
-        t = end;
-        i++;
-        continue;
-      }
-      const next = Math.min(to, t + step);
-      const last = out.at(-1);
-      if (last?.value === "busy") last.to = next;
-      else out.push({ from: t, to: next, value: "busy" });
-      t = next;
-      i = this.indexAt(next);
-    }
-    return out;
+    return busPieces([this], from, to, step).map((p) => ({ ...p, value: p.value === "busy" ? "busy" : p.value[0]! }));
   }
+}
+
+/**
+ * What to draw for several wires between two moments, when anything shorter than `step` is too small to see.
+ * The work depends on how many steps fit, not on how often the wires changed.
+ */
+export function busPieces(traces: readonly Trace[], from: number, to: number, step: number): TracePiece<Value[]>[] {
+  const out: TracePiece<Value[]>[] = [];
+  // It starts where every wire has a value.
+  let t = Math.max(from, ...traces.map((trace) => trace.times[0] ?? to));
+  const at = traces.map((trace) => trace.indexAt(t));
+  const next = (i: number) => traces[i]!.times[at[i]! + 1] ?? Infinity;
+  while (t < to) {
+    let end = to;
+    traces.forEach((trace, i) => {
+      if (next(i) <= t) at[i] = trace.indexAt(t);
+      end = Math.min(end, next(i));
+    });
+    if (end - t >= step || end === to) {
+      out.push({ from: t, to: end, value: traces.map((trace, i) => trace.values[at[i]!]!) });
+      t = end;
+      continue;
+    }
+    end = Math.min(to, t + step);
+    const last = out.at(-1);
+    if (last?.value === "busy") last.to = end;
+    else out.push({ from: t, to: end, value: "busy" });
+    t = end;
+  }
+  return out;
 }

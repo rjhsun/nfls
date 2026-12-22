@@ -98,7 +98,7 @@ write(
   [
     line([-1, -3], [1, -2], [1, 2], [-1, 3], [-1, -3]),
     line([-2, -1], [-1, -1]), line([-2, 1], [-1, 1]), line([1, 0], [2, 0]), line([0, 3], [0, 2.5]),
-    text(-0.8, -1, "0", "left"), text(-0.8, 1, "1", "left"), text(0, 1.9, "S", "center", 0.8),
+    text(-0.7, -1, "0", "left"), text(-0.7, 1, "1", "left"), text(0, 1.9, "S", "center", 0.7),
   ],
   [pin("D0", "in", -2, -1), pin("D1", "in", -2, 1), pin("S", "in", 0, 3), pin("Y", "out", 2, 0)],
 );
@@ -108,7 +108,7 @@ write(
     line([-2, -4], [2, -2], [2, 2], [-2, 4], [-2, -4]),
     ...[-2, 0, 2].flatMap((y, i) => [line([-3, y], [-2, y]), text(-1.7, y, String(i), "left")]),
     line([2, 0], [3, 0]), line([-1, 4], [-1, 3.5]), line([1, 4], [1, 2.5]),
-    text(-0.7, 2.7, "S1", "center", 0.8), text(1, 1.8, "S0", "center", 0.8),
+    text(-1, 2.9, "S1", "center", 0.7), text(1, 1.9, "S0", "center", 0.7),
   ],
   [
     ...[-2, 0, 2].map((y, i) => pin(`D${i}`, "in", -3, y)),
@@ -121,7 +121,7 @@ write(
     line([-2, -5], [2, -3], [2, 3], [-2, 5], [-2, -5]),
     ...[-3, -1, 1, 3].flatMap((y, i) => [line([-3, y], [-2, y]), text(-1.7, y, String(i), "left")]),
     line([2, 0], [3, 0]), line([-1, 5], [-1, 4.5]), line([1, 5], [1, 3.5]),
-    text(-0.7, 3.7, "S1", "center", 0.8), text(1, 2.8, "S0", "center", 0.8),
+    text(-1, 3.9, "S1", "center", 0.7), text(1, 2.9, "S0", "center", 0.7),
   ],
   [
     ...[-3, -1, 1, 3].map((y, i) => pin(`D${i}`, "in", -3, y)),
@@ -220,22 +220,26 @@ write(
 
 // Probes
 write(
-  "probes", "lamp", "A light, like an LED. It is on when the wire is 1.",
-  [line([0, 0], [2, 0]), circle(3, 0, 1), line([2.3, -0.7], [3.7, 0.7]), line([2.3, 0.7], [3.7, -0.7])],
+  "probes", "lamp", "A light, like an LED. It is on when the wire is 1. The color is adjustable.",
+  [line([0, 0], [1, 0]), circle(2, 0, 1)],
   [pin("A", "in", 0, 0)],
+  [{ name: "color", type: "color", default: "#be8900" }],
 );
 write(
   "probes", "wave_probe", "Shows this wire in the waveform viewer. The color is adjustable.",
   [
-    line([0, 0], [0.8, 0]),
-    line([0.8, 0], [1.6, -1], [5, -1], [5, 1], [1.6, 1], [0.8, 0]),
-    line([1.9, 0.4], [2.5, 0.4], [2.5, -0.4], [3.3, -0.4], [3.3, 0.4], [4, 0.4], [4, -0.4], [4.6, -0.4]),
+    line([0, 0], [1, 0]),
+    line([1, 0], [1.8, -1], [5, -1], [5, 1], [1.8, 1], [1, 0]),
+    { type: "rect", x: 1.8, y: -0.68, w: 2.85, h: 1.36, corner: 0.4 },
+    line([2.15, 0.32], [2.58, 0.32], [2.58, -0.32], [3.225, -0.32], [3.225, 0.32], [3.87, 0.32], [3.87, -0.32], [4.3, -0.32]),
   ],
   [pin("A", "in", 0, 0)],
   [{ name: "color", type: "color", default: "#1b66c9" }],
 );
 
-writeSized("probes", "bus_decoder", "Display that shows several wires as one number. The highest bit is on the left.", [{ name: "radix", type: "choice", default: "Hexadecimal", options: [...RADIXES] }]);
+const RADIX: ParamDef = { name: "radix", type: "choice", default: "Hexadecimal", options: [...RADIXES] };
+writeSized("probes", "bus_decoder", "Display that shows several wires as one number. The highest bit is on the left.", [RADIX]);
+writeSized("probes", "bus_probe", "Shows several wires as one number in the waveform viewer. The highest bit is on the left. The color is adjustable.", [RADIX, { name: "color", type: "color", default: "#1b66c9" }]);
 
 // Pins of a component's own schematic
 const portName: ParamDef[] = [{ name: "name", type: "text", default: "" }];

@@ -1,6 +1,6 @@
 /** Symbols of parts whose number of pins is a setting, and of gates in general. */
 import { invertedPins, withBubbles } from "./levels.ts";
-import { busSymbol } from "./bus-symbol.ts";
+import { busProbeSymbol, busSymbol } from "./bus-symbol.ts";
 import { splitRef } from "./file.ts";
 import { REGISTERS, selectCount, sizeOf } from "./sizes.ts";
 import type { Component, Instance, PinDir, Point, Shape, SymbolPin, SymbolView } from "./types.ts";
@@ -66,14 +66,16 @@ function muxSymbol(count: number): SymbolView {
   const first = -Math.floor((count - 1) / 2);
   const [top, bottom] = [first - 1, first + count + 1];
   const right = Math.max(4, selects + 1) - 2;
-  const slope = 1 / (right + 2);
+  // The right side is shorter, as on the other multiplexers. With few inputs there is less room for that.
+  const drop = count > 4 ? 2 : 1;
+  const slope = drop / (right + 2);
   const selectX = (i: number) => right - 1 - i;
   const edge = (x: number) => bottom - (x + 2) * slope;
   return {
     shapes: [
-      line([-2, top], [right, top + 1], [right, bottom - 1], [-2, bottom], [-2, top]),
-      ...range(count).flatMap((i) => [line([-3, first + i], [-2, first + i]), text(-1.7, first + i, String(i), "left", 0.7)]),
-      ...range(selects).flatMap((i) => [line([selectX(i), bottom], [selectX(i), edge(selectX(i))]), text(selectX(i), edge(selectX(i)) - 0.6, `S${i}`, "center", 0.6)]),
+      line([-2, top], [right, top + drop], [right, bottom - drop], [-2, bottom], [-2, top]),
+      ...range(count).flatMap((i) => [line([-3, first + i], [-2, first + i]), text(-1.7, first + i, String(i), "left", 0.8)]),
+      ...range(selects).flatMap((i) => [line([selectX(i), bottom], [selectX(i), edge(selectX(i))]), text(selectX(i), edge(selectX(i)) - 0.6, `S${i}`, "center", 0.7)]),
       line([right, 0], [right + 1, 0]),
     ],
     pins: [...range(count).map((i) => pin(`D${i}`, "in", -3, first + i)), ...range(selects).map((i) => pin(`S${i}`, "in", selectX(i), bottom)), pin("Y", "out", right + 1, 0)],
@@ -90,7 +92,7 @@ function registerSymbol(bits: number, extra: readonly string[]): SymbolView {
   controls.forEach((p, i) => {
     const y = i - 1;
     shapes.push(line([-4, y], [-3, y]));
-    if (p === "CLK") shapes.push(line([-3, y - 0.4], [-2.4, y], [-3, y + 0.4]));
+    if (p === "CLK") shapes.push(line([-3, y - 0.5], [-2.4, y], [-3, y + 0.5]));
     else shapes.push(text(-2.7, y, p.replace(/^S_/, ""), "left", 0.8));
     pins.push(pin(p, "in", -4, y));
   });
@@ -99,11 +101,11 @@ function registerSymbol(bits: number, extra: readonly string[]): SymbolView {
     pins.push(pin(`D${i}`, "in", -4, data + i), pin(`Q${i}`, "out", 4, data + i));
   }
   if (extra.includes("SET")) {
-    shapes.push(line([0, top - 1], [0, top]), text(0, top + 0.7, "SET", "center", 0.8));
+    shapes.push(line([0, top - 1], [0, top]), text(0, top + 0.6, "SET", "center", 0.8));
     pins.push(pin("SET", "in", 0, top - 1));
   }
   if (extra.includes("CLR")) {
-    shapes.push(line([0, bottom], [0, bottom + 1]), text(0, bottom - 0.7, "CLR", "center", 0.8));
+    shapes.push(line([0, bottom], [0, bottom + 1]), text(0, bottom - 0.6, "CLR", "center", 0.8));
     pins.push(pin("CLR", "in", 0, bottom + 1));
   }
   return { shapes, pins };
@@ -114,6 +116,7 @@ export const gateInputs = (count: number): string[] => range(count).map((i) => `
 
 function draw(kind: string, size: number): SymbolView {
   if (kind === "bus_decoder") return busSymbol(size);
+  if (kind === "bus_probe") return busProbeSymbol(size);
   if (kind === "mux_n") return muxSymbol(size);
   if (kind.startsWith("register")) return registerSymbol(size, REGISTERS.find(([suffix]) => kind === `register${suffix}`)![1]);
   const gate = kind.slice(0, -"_n".length);

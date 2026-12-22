@@ -16,9 +16,9 @@
       { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 14, "rot": 0, "mirror": false, "params": { "frequency": 125000, "duty": 50, "delay": 0 } },
       { "id": "U1", "of": "./my_tgate_mux", "x": 24, "y": 6, "rot": 0, "mirror": false, "params": {} },
       { "id": "D0", "of": "builtin/wave_probe", "x": 11, "y": 0, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
-      { "id": "D1", "of": "builtin/wave_probe", "x": 11, "y": 11, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
-      { "id": "S", "of": "builtin/wave_probe", "x": 11, "y": 17, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
-      { "id": "Y", "of": "builtin/wave_probe", "x": 31, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "D1", "of": "builtin/wave_probe", "x": 11, "y": 11, "rot": 0, "mirror": false, "params": { "color": "#cc4246" } },
+      { "id": "S", "of": "builtin/wave_probe", "x": 11, "y": 17, "rot": 0, "mirror": false, "params": { "color": "#00500c" } },
+      { "id": "Y", "of": "builtin/wave_probe", "x": 31, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#be8900" } },
       { "id": "L1", "of": "builtin/lamp", "x": 31, "y": 6, "rot": 0, "mirror": false, "params": {} }
     ],
     "wires": [

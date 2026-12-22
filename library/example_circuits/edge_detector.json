@@ -17,8 +17,8 @@
       { "id": "U2", "of": "builtin/dff", "x": 36, "y": 7, "rot": 0, "mirror": false, "params": {} },
       { "id": "U3", "of": "builtin/and2", "x": 50, "y": 5, "rot": 0, "mirror": false, "params": {} },
       { "id": "IN", "of": "builtin/wave_probe", "x": 11, "y": 2, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
-      { "id": "CLK", "of": "builtin/wave_probe", "x": 11, "y": 18, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
-      { "id": "PULSE", "of": "builtin/wave_probe", "x": 58, "y": 5, "rot": 0, "mirror": false, "params": { "color": "#15803d" } }
+      { "id": "CLK", "of": "builtin/wave_probe", "x": 11, "y": 18, "rot": 0, "mirror": false, "params": { "color": "#cc4246" } },
+      { "id": "PULSE", "of": "builtin/wave_probe", "x": 58, "y": 5, "rot": 0, "mirror": false, "params": { "color": "#00500c" } }
     ],
     "wires": [
       { "points": [[6, 6], [9, 6]] },
