@@ -1,0 +1,125 @@
+<h2>Getting started<button data-cmd="guide" aria-label="Close the guide">×</button></h2>
+<p>Build an inverter, run it, and turn it into a reusable part.</p>
+
+<h3>1. Place the parts</h3>
+<ol>
+  <li>Choose <b>Transistors</b> in the list on the left.</li>
+  <li>Click <b>PMOS</b>, then click the sheet to place it.</li>
+  <li>Place an <b>NMOS</b> below it. Leave some space.</li>
+  <li>From <b>Power</b>, place <b>VDD</b> at the top.</li>
+  <li>Place <b>GND</b> at the bottom.</li>
+  <li>From <b>Sources</b>, add a <b>Toggle input</b> on the left.</li>
+  <li>From <b>Probes</b>, place a <b>Lamp</b> on the right.</li>
+</ol>
+
+<h3>2. Connect them</h3>
+<p>The small squares are pins. Drag between pins to draw a wire.</p>
+<ol>
+  <li>Connect VDD to the top of the PMOS.</li>
+  <li>Connect the PMOS to the NMOS.</li>
+  <li>Connect the bottom of the NMOS to GND.</li>
+  <li>Connect the toggle to both gates, on the left.</li>
+  <li>Drag from the lamp to the wire in the middle.</li>
+</ol>
+<p>A dot marks a connection. Wires that cross without a dot are not connected.</p>
+
+<h3>3. Run it</h3>
+<ol>
+  <li>Press <b>Run</b>. The input is 0, so the lamp is on.</li>
+  <li>Click the toggle. The lamp goes out.</li>
+  <li>Press <b>Stop</b> before changing the circuit.</li>
+</ol>
+<p>Turn on <b>View &gt; Wire values</b> to see which transistor is on.</p>
+
+<h3>4. Watch it over time</h3>
+<ol>
+  <li>Replace the toggle with a <b>Pulse input</b>.</li>
+  <li>Set its frequency, such as <b>25M</b> or <b>2.5 kHz</b>.</li>
+  <li>Connect a <b>Waveform</b> probe to the input.</li>
+  <li>Connect another one to the output.</li>
+  <li>Press <b>Run</b>, then <b>Stop</b>.</li>
+</ol>
+<p>Explore the waveforms:</p>
+<ul>
+  <li>Turn the mouse wheel to zoom.</li>
+  <li>Drag to go back in time.</li>
+  <li>Point at a moment to see its values.</li>
+  <li>Select a probe to change its color.</li>
+</ul>
+
+<h3>5. Turn it into a part</h3>
+<ol>
+  <li>Delete the pulse input, lamp and probes.</li>
+  <li>Delete the leftover wires of the probes.</li>
+  <li>From <b>Pins</b>, connect an <b>Input pin</b> on the left.</li>
+  <li>Connect an <b>Output pin</b> on the right.</li>
+  <li>Choose <b>File &gt; Save</b>. Pick a folder and a name.</li>
+  <li>Choose <b>File &gt; New schematic</b>.</li>
+  <li>Place the part from the list on the left.</li>
+  <li>Double-click the part to look inside.</li>
+  <li>Click <b>Symbol</b> at the top right to redraw it.</li>
+</ol>
+<p>Saving into a folder works in Chrome and Edge. Other browsers download the file. Open it again with <b>File &gt; Open schematic</b>.</p>
+
+<h3>Signal values</h3>
+<table>
+  <tr><th>1</th><td>High, connected to VDD</td></tr>
+  <tr><th>0</th><td>Low, connected to GND</td></tr>
+  <tr><th>Z</th><td>Floating. Nothing drives the wire</td></tr>
+  <tr><th>X</th><td>Unknown, not settled, or driven to 0 and 1</td></tr>
+</table>
+<ul>
+  <li>An NMOS is on at gate 1 and passes a 0 well.</li>
+  <li>A PMOS is on at gate 0 and passes a 1 well.</li>
+</ul>
+
+<h3>Gate delay</h3>
+<ul>
+  <li>Every part takes 1 ns to react.</li>
+  <li>Select a gate to give it a longer <b>Delay</b>.</li>
+  <li>Gates block pulses shorter than their delay.</li>
+  <li>Only gates have an adjustable delay.</li>
+</ul>
+
+<h3>Clock edges and active low inputs</h3>
+<ul>
+  <li>Select a flip-flop or register to see its settings.</li>
+  <li>Set <b>Clock edge</b> to <b>Rising</b> or <b>Falling</b>.</li>
+  <li>Choose <b>Active low</b> to make an input work at 0.</li>
+  <li>A circle marks a falling edge or active low.</li>
+</ul>
+
+<h3>Setup and hold time</h3>
+<ul>
+  <li>Flip-flops are ideal at first and never fail.</li>
+  <li>Turn off <b>Ideal</b> to add setup and hold times.</li>
+  <li>The input must be still before the edge (setup).</li>
+  <li>It must stay still after the edge (hold).</li>
+  <li>If not, Q is X and then a random 0 or 1.</li>
+  <li>A warning names the broken rule.</li>
+</ul>
+<p>Registers and latches with an enable work the same way. Open the synchronizer example to see how circuits deal with this.</p>
+
+<h3>Parameters</h3>
+<p>Give a component its own settings, such as a delay.</p>
+<ol>
+  <li>Open the component and click an empty place.</li>
+  <li>Click <b>Add a parameter</b> at the bottom left.</li>
+  <li>Enter a name and default, such as <b>td</b>, <b>5 ns</b>.</li>
+  <li>Select a gate and type <b>td</b> as its delay.</li>
+  <li>Save the component and place copies of it.</li>
+  <li>Select a copy to change its <b>td</b>.</li>
+</ol>
+<p>Parameters work for times, frequencies and duty cycles.</p>
+
+<h3>Finding mistakes</h3>
+<ul>
+  <li>Mistakes appear below the circuit during a run.</li>
+  <li>Click a mistake to go to it.</li>
+  <li>Click the red count at the bottom right for a list.</li>
+  <li>Press <b>Ctrl+Z</b> to undo a change.</li>
+</ul>
+
+<h3>Examples</h3>
+<p>Each example opens with a note on what to try. Change it freely. Saving makes a copy in another library.</p>
+<div id="guide-examples"></div>

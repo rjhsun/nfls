@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "toggle",
+  "description": "A switch. Click it during a run to change between 0 and 1.",
+  "builtin": {
+    "kind": "toggle",
+    "params": [
+      { "name": "initial", "type": "integer", "default": 0, "min": 0, "max": 1 }
+    ]
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": -3, "y": -1, "w": 4, "h": 2 },
+      { "type": "line", "points": [[1, 0], [2, 0]] }
+    ],
+    "pins": [
+      { "name": "Y", "dir": "out", "x": 2, "y": 0 }
+    ]
+  }
+}

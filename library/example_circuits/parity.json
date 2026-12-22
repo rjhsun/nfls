@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "name": "parity",
+  "description": "The sender adds PARITY to make the number of ones even. The receiver checks this and turns on ERROR when the number is odd. Click FLIP to damage D0 on its way. Two damaged bits would cancel out and go unnoticed.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 4, "h": 2 },
+      { "type": "text", "x": 2, "y": -0.7, "text": "parity", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 4, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "D0", "of": "builtin/wave_probe", "x": 14, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 8, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "D1", "of": "builtin/wave_probe", "x": 14, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 12, "rot": 0, "mirror": false, "params": { "frequency": 250000, "duty": 50, "delay": 0 } },
+      { "id": "D2", "of": "builtin/wave_probe", "x": 14, "y": 12, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "P4", "of": "builtin/pulse", "x": 4, "y": 16, "rot": 0, "mirror": false, "params": { "frequency": 125000, "duty": 50, "delay": 0 } },
+      { "id": "D3", "of": "builtin/wave_probe", "x": 14, "y": 16, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "U1", "of": "builtin/xor2", "x": 32, "y": 4, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/xor2", "x": 32, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U3", "of": "builtin/xor2", "x": 45, "y": 7, "rot": 0, "mirror": false, "params": {} },
+      { "id": "PARITY", "of": "builtin/wave_probe", "x": 56, "y": 7, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } },
+      { "id": "FLIP", "of": "builtin/toggle", "x": 4, "y": 24, "rot": 0, "mirror": false, "params": { "initial": 0 } },
+      { "id": "U4", "of": "builtin/xor2", "x": 32, "y": 20, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U5", "of": "builtin/xor2", "x": 45, "y": 21, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U6", "of": "builtin/xor2", "x": 45, "y": 28, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U7", "of": "builtin/xor2", "x": 57, "y": 24, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U8", "of": "builtin/xor2", "x": 69, "y": 25, "rot": 0, "mirror": false, "params": {} },
+      { "id": "ERROR", "of": "builtin/lamp", "x": 76, "y": 25, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 4], [14, 4]] },
+      { "points": [[6, 8], [14, 8]] },
+      { "points": [[6, 12], [14, 12]] },
+      { "points": [[6, 16], [14, 16]] },
+      { "points": [[35, 4], [39, 4], [39, 6], [42, 6]] },
+      { "points": [[35, 10], [39, 10], [39, 8], [42, 8]] },
+      { "points": [[48, 7], [56, 7]] },
+      { "points": [[6, 24], [14, 24]] },
+      { "points": [[35, 20], [42, 20]] },
+      { "points": [[48, 21], [51, 21], [51, 23], [54, 23]] },
+      { "points": [[48, 28], [51, 28], [51, 25], [54, 25]] },
+      { "points": [[60, 24], [66, 24]] },
+      { "points": [[72, 25], [76, 25]] },
+      { "points": [[29, 3], [25, 3]] },
+      { "points": [[29, 5], [25, 5]] },
+      { "points": [[29, 9], [25, 9]] },
+      { "points": [[29, 11], [25, 11]] },
+      { "points": [[29, 19], [25, 19]] },
+      { "points": [[29, 21], [25, 21]] },
+      { "points": [[42, 22], [38, 22]] },
+      { "points": [[42, 27], [38, 27]] },
+      { "points": [[42, 29], [38, 29]] },
+      { "points": [[66, 26], [62, 26]] }
+    ],
+    "labels": [
+      { "net": "D0", "x": 8, "y": 4 },
+      { "net": "D1", "x": 8, "y": 8 },
+      { "net": "D2", "x": 8, "y": 12 },
+      { "net": "D3", "x": 8, "y": 16 },
+      { "net": "P", "x": 50, "y": 7 },
+      { "net": "FLIP", "x": 9, "y": 24 },
+      { "net": "D0", "x": 25, "y": 3 },
+      { "net": "D1", "x": 25, "y": 5 },
+      { "net": "D2", "x": 25, "y": 9 },
+      { "net": "D3", "x": 25, "y": 11 },
+      { "net": "D0", "x": 25, "y": 19 },
+      { "net": "FLIP", "x": 25, "y": 21 },
+      { "net": "D1", "x": 38, "y": 22 },
+      { "net": "D2", "x": 38, "y": 27 },
+      { "net": "D3", "x": 38, "y": 29 },
+      { "net": "P", "x": 62, "y": 26 }
+    ]
+  }
+}

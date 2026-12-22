@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "name": "gate_delay",
+  "description": "Every gate takes a moment to react. The clock reaches one input of the AND gate directly. It reaches the other through three inverters. After each rising edge both inputs are 1 for a short time, so OUT gives a short pulse. Zoom in on the waveforms to see it. Then stop, select an inverter and increase its delay to widen the pulse.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 6, "h": 2 },
+      { "type": "text", "x": 3, "y": -0.7, "text": "gate_delay", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 6, "rot": 0, "mirror": false, "params": { "frequency": 25000000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "builtin/not", "x": 14, "y": 12, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/not", "x": 22, "y": 12, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U3", "of": "builtin/not", "x": 30, "y": 12, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U4", "of": "builtin/and2", "x": 42, "y": 7, "rot": 0, "mirror": false, "params": {} },
+      { "id": "CLK", "of": "builtin/wave_probe", "x": 11, "y": 2, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "LATE", "of": "builtin/wave_probe", "x": 39, "y": 12, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "OUT", "of": "builtin/wave_probe", "x": 48, "y": 16, "rot": 0, "mirror": false, "params": { "color": "#15803d" } }
+    ],
+    "wires": [
+      { "points": [[6, 6], [9, 6]] },
+      { "points": [[9, 6], [39, 6]] },
+      { "points": [[9, 6], [9, 2], [11, 2]] },
+      { "points": [[9, 6], [9, 12], [11, 12]] },
+      { "points": [[17, 12], [19, 12]] },
+      { "points": [[25, 12], [27, 12]] },
+      { "points": [[33, 12], [36, 12]] },
+      { "points": [[36, 12], [39, 12]] },
+      { "points": [[36, 12], [36, 8], [39, 8]] },
+      { "points": [[45, 7], [46, 7], [46, 16], [48, 16]] }
+    ],
+    "labels": []
+  }
+}

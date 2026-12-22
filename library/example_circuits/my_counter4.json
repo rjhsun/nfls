@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "name": "my_counter4",
+  "description": "A counter with four bits that all change at the same moment. Each flip-flop flips when all lower bits are 1. CLR makes the count 0 at the next rising edge of CLK.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 7, "h": 8 },
+      { "type": "text", "x": 3.5, "y": -0.7, "text": "my_counter4", "align": "center" },
+      { "type": "line", "points": [[-1, 1], [0, 1]] },
+      { "type": "text", "x": 0.3, "y": 1, "text": "CLK", "align": "left" },
+      { "type": "line", "points": [[-1, 3], [0, 3]] },
+      { "type": "text", "x": 0.3, "y": 3, "text": "CLR", "align": "left" },
+      { "type": "line", "points": [[8, 1], [7, 1]] },
+      { "type": "text", "x": 6.7, "y": 1, "text": "Q0", "align": "right" },
+      { "type": "line", "points": [[8, 3], [7, 3]] },
+      { "type": "text", "x": 6.7, "y": 3, "text": "Q1", "align": "right" },
+      { "type": "line", "points": [[8, 5], [7, 5]] },
+      { "type": "text", "x": 6.7, "y": 5, "text": "Q2", "align": "right" },
+      { "type": "line", "points": [[8, 7], [7, 7]] },
+      { "type": "text", "x": 6.7, "y": 7, "text": "Q3", "align": "right" }
+    ],
+    "pins": [
+      { "name": "CLK", "dir": "in", "x": -1, "y": 1 },
+      { "name": "CLR", "dir": "in", "x": -1, "y": 3 },
+      { "name": "Q0", "dir": "out", "x": 8, "y": 1 },
+      { "name": "Q1", "dir": "out", "x": 8, "y": 3 },
+      { "name": "Q2", "dir": "out", "x": 8, "y": 5 },
+      { "name": "Q3", "dir": "out", "x": 8, "y": 7 }
+    ]
+  },
+  "schematic": {
+    "instances": [
+      { "id": "CLK", "of": "builtin/pin_in", "x": 6, "y": 16, "rot": 0, "mirror": false, "params": { "name": "CLK" } },
+      { "id": "CLR", "of": "builtin/pin_in", "x": 6, "y": 20, "rot": 0, "mirror": false, "params": { "name": "CLR" } },
+      { "id": "VDD", "of": "builtin/vdd", "x": 13, "y": 8, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U1", "of": "builtin/and2", "x": 50, "y": 8, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/and2", "x": 74, "y": 8, "rot": 0, "mirror": false, "params": {} },
+      { "id": "F0", "of": "builtin/tff_sclr", "x": 18, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q0", "of": "builtin/pin_out", "x": 26, "y": 24, "rot": 0, "mirror": false, "params": { "name": "Q0" } },
+      { "id": "F1", "of": "builtin/tff_sclr", "x": 36, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q1", "of": "builtin/pin_out", "x": 44, "y": 24, "rot": 0, "mirror": false, "params": { "name": "Q1" } },
+      { "id": "F2", "of": "builtin/tff_sclr", "x": 60, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q2", "of": "builtin/pin_out", "x": 68, "y": 24, "rot": 0, "mirror": false, "params": { "name": "Q2" } },
+      { "id": "F3", "of": "builtin/tff_sclr", "x": 84, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q3", "of": "builtin/pin_out", "x": 92, "y": 24, "rot": 0, "mirror": false, "params": { "name": "Q3" } }
+    ],
+    "wires": [
+      { "points": [[13, 8], [13, 9], [15, 9]] },
+      { "points": [[6, 16], [13, 16]] },
+      { "points": [[13, 16], [31, 16]] },
+      { "points": [[13, 16], [13, 11], [15, 11]] },
+      { "points": [[31, 16], [55, 16]] },
+      { "points": [[31, 16], [31, 11], [33, 11]] },
+      { "points": [[55, 16], [79, 16], [79, 11], [81, 11]] },
+      { "points": [[55, 16], [55, 11], [57, 11]] },
+      { "points": [[6, 20], [14, 20]] },
+      { "points": [[14, 20], [32, 20]] },
+      { "points": [[14, 20], [14, 13], [15, 13]] },
+      { "points": [[32, 20], [56, 20]] },
+      { "points": [[32, 20], [32, 13], [33, 13]] },
+      { "points": [[56, 20], [80, 20], [80, 13], [81, 13]] },
+      { "points": [[56, 20], [56, 13], [57, 13]] },
+      { "points": [[21, 9], [24, 9]] },
+      { "points": [[24, 9], [24, 24], [26, 24]] },
+      { "points": [[24, 9], [27, 9]] },
+      { "points": [[27, 9], [33, 9]] },
+      { "points": [[27, 9], [27, 5], [45, 5], [45, 7], [47, 7]] },
+      { "points": [[39, 9], [42, 9]] },
+      { "points": [[42, 9], [42, 24], [44, 24]] },
+      { "points": [[42, 9], [47, 9]] },
+      { "points": [[63, 9], [66, 9]] },
+      { "points": [[66, 9], [66, 24], [68, 24]] },
+      { "points": [[66, 9], [71, 9]] },
+      { "points": [[87, 9], [90, 9], [90, 24], [92, 24]] },
+      { "points": [[53, 8], [54, 8]] },
+      { "points": [[54, 8], [55, 8], [55, 9], [57, 9]] },
+      { "points": [[54, 8], [54, 4], [69, 4], [69, 7], [71, 7]] },
+      { "points": [[77, 8], [79, 8], [79, 9], [81, 9]] }
+    ],
+    "labels": []
+  }
+}

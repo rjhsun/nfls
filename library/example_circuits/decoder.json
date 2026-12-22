@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "name": "decoder",
+  "description": "Turns a number of two bits into one of four signals. S1 and S0 count from 0 to 3. Exactly one output is 1 at any time.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 5, "h": 2 },
+      { "type": "text", "x": 2.5, "y": -0.7, "text": "decoder", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 4, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "S0", "of": "builtin/wave_probe", "x": 14, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 8, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "S1", "of": "builtin/wave_probe", "x": 14, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "U5", "of": "builtin/not", "x": 12, "y": 14, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U6", "of": "builtin/not", "x": 12, "y": 19, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U1", "of": "builtin/and2", "x": 32, "y": 3, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Y0", "of": "builtin/wave_probe", "x": 39, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "U2", "of": "builtin/and2", "x": 32, "y": 9, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Y1", "of": "builtin/wave_probe", "x": 39, "y": 9, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "U3", "of": "builtin/and2", "x": 32, "y": 15, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Y2", "of": "builtin/wave_probe", "x": 39, "y": 15, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } },
+      { "id": "U4", "of": "builtin/and2", "x": 32, "y": 21, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Y3", "of": "builtin/wave_probe", "x": 39, "y": 21, "rot": 0, "mirror": false, "params": { "color": "#0e7490" } }
+    ],
+    "wires": [
+      { "points": [[6, 4], [14, 4]] },
+      { "points": [[6, 8], [14, 8]] },
+      { "points": [[35, 3], [39, 3]] },
+      { "points": [[35, 9], [39, 9]] },
+      { "points": [[35, 15], [39, 15]] },
+      { "points": [[35, 21], [39, 21]] },
+      { "points": [[9, 14], [5, 14]] },
+      { "points": [[15, 14], [19, 14]] },
+      { "points": [[9, 19], [5, 19]] },
+      { "points": [[15, 19], [19, 19]] },
+      { "points": [[29, 2], [25, 2]] },
+      { "points": [[29, 4], [25, 4]] },
+      { "points": [[29, 8], [25, 8]] },
+      { "points": [[29, 10], [25, 10]] },
+      { "points": [[29, 14], [25, 14]] },
+      { "points": [[29, 16], [25, 16]] },
+      { "points": [[29, 20], [25, 20]] },
+      { "points": [[29, 22], [25, 22]] }
+    ],
+    "labels": [
+      { "net": "S0", "x": 8, "y": 4 },
+      { "net": "S1", "x": 8, "y": 8 },
+      { "net": "S0", "x": 5, "y": 14 },
+      { "net": "S0_N", "x": 16, "y": 14 },
+      { "net": "S1", "x": 5, "y": 19 },
+      { "net": "S1_N", "x": 16, "y": 19 },
+      { "net": "S1_N", "x": 25, "y": 2 },
+      { "net": "S0_N", "x": 25, "y": 4 },
+      { "net": "S1_N", "x": 25, "y": 8 },
+      { "net": "S0", "x": 25, "y": 10 },
+      { "net": "S1", "x": 25, "y": 14 },
+      { "net": "S0_N", "x": 25, "y": 16 },
+      { "net": "S1", "x": 25, "y": 20 },
+      { "net": "S0", "x": 25, "y": 22 }
+    ]
+  }
+}

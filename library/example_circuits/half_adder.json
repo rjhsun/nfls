@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "name": "half_adder",
+  "description": "Adds two bits. SUM is 1 when one of them is 1. CARRY is 1 when both are 1. Double-click U1 to see the two gates inside.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 6, "h": 2 },
+      { "type": "text", "x": 3, "y": -0.7, "text": "half_adder", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 5, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 9, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "./my_half_adder", "x": 24, "y": 4, "rot": 0, "mirror": false, "params": {} },
+      { "id": "A", "of": "builtin/wave_probe", "x": 11, "y": 1, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "B", "of": "builtin/wave_probe", "x": 11, "y": 13, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "SUM", "of": "builtin/wave_probe", "x": 40, "y": 15, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "CARRY", "of": "builtin/wave_probe", "x": 40, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "L1", "of": "builtin/lamp", "x": 40, "y": 5, "rot": 0, "mirror": false, "params": {} },
+      { "id": "L2", "of": "builtin/lamp", "x": 40, "y": 9, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 5], [9, 5]] },
+      { "points": [[9, 5], [23, 5]] },
+      { "points": [[9, 5], [9, 1], [11, 1]] },
+      { "points": [[6, 9], [9, 9]] },
+      { "points": [[9, 9], [19, 9], [19, 7], [23, 7]] },
+      { "points": [[9, 9], [9, 13], [11, 13]] },
+      { "points": [[33, 5], [38, 5]] },
+      { "points": [[38, 5], [40, 5]] },
+      { "points": [[38, 5], [38, 15], [40, 15]] },
+      { "points": [[33, 7], [36, 7], [36, 9]] },
+      { "points": [[36, 9], [40, 9]] },
+      { "points": [[36, 9], [36, 19], [40, 19]] }
+    ],
+    "labels": []
+  }
+}

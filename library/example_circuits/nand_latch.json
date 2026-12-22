@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "name": "nand_latch",
+  "description": "The latch remembers which input was 0 last. A short 0 on S_N sets Q to 1. A short 0 on R_N resets it to 0. Double-click U1 to see the two NAND gates.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 6, "h": 2 },
+      { "type": "text", "x": 3, "y": -0.7, "text": "nand_latch", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 7, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 75, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 13, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 75, "delay": 500 } },
+      { "id": "U1", "of": "./my_latch", "x": 24, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "S_N", "of": "builtin/wave_probe", "x": 11, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "R_N", "of": "builtin/wave_probe", "x": 11, "y": 16, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "Q", "of": "builtin/wave_probe", "x": 35, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "Q_N", "of": "builtin/wave_probe", "x": 35, "y": 23, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "L1", "of": "builtin/lamp", "x": 35, "y": 7, "rot": 0, "mirror": false, "params": {} },
+      { "id": "L2", "of": "builtin/lamp", "x": 35, "y": 11, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 7], [9, 7]] },
+      { "points": [[9, 7], [23, 7]] },
+      { "points": [[9, 7], [9, 3], [11, 3]] },
+      { "points": [[6, 13], [9, 13]] },
+      { "points": [[9, 13], [19, 13], [19, 9], [23, 9]] },
+      { "points": [[9, 13], [9, 16], [11, 16]] },
+      { "points": [[30, 7], [33, 7]] },
+      { "points": [[33, 7], [35, 7]] },
+      { "points": [[33, 7], [33, 19], [35, 19]] },
+      { "points": [[30, 9], [32, 9], [32, 11]] },
+      { "points": [[32, 11], [35, 11]] },
+      { "points": [[32, 11], [32, 23], [35, 23]] }
+    ],
+    "labels": []
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "name": "my_aoi",
+  "description": "Six transistors that work out NOT (A AND B OR C) in one step. NMOS in a row means AND, and NMOS side by side means OR. The PMOS half is the other way around.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 4, "h": 6 },
+      { "type": "text", "x": 2, "y": -0.7, "text": "my_aoi", "align": "center" },
+      { "type": "line", "points": [[-1, 1], [0, 1]] },
+      { "type": "text", "x": 0.3, "y": 1, "text": "A", "align": "left" },
+      { "type": "line", "points": [[-1, 3], [0, 3]] },
+      { "type": "text", "x": 0.3, "y": 3, "text": "B", "align": "left" },
+      { "type": "line", "points": [[-1, 5], [0, 5]] },
+      { "type": "text", "x": 0.3, "y": 5, "text": "C", "align": "left" },
+      { "type": "line", "points": [[5, 1], [4, 1]] },
+      { "type": "text", "x": 3.7, "y": 1, "text": "Y", "align": "right" }
+    ],
+    "pins": [
+      { "name": "A", "dir": "in", "x": -1, "y": 1 },
+      { "name": "B", "dir": "in", "x": -1, "y": 3 },
+      { "name": "C", "dir": "in", "x": -1, "y": 5 },
+      { "name": "Y", "dir": "out", "x": 5, "y": 1 }
+    ]
+  },
+  "schematic": {
+    "instances": [
+      { "id": "A", "of": "builtin/pin_in", "x": 5, "y": 20, "rot": 0, "mirror": false, "params": { "name": "A" } },
+      { "id": "B", "of": "builtin/pin_in", "x": 5, "y": 26, "rot": 0, "mirror": false, "params": { "name": "B" } },
+      { "id": "C", "of": "builtin/pin_in", "x": 31, "y": 28, "rot": 0, "mirror": true, "params": { "name": "C" } },
+      { "id": "Y", "of": "builtin/pin_out", "x": 31, "y": 17, "rot": 0, "mirror": false, "params": { "name": "Y" } },
+      { "id": "VDD", "of": "builtin/vdd", "x": 18, "y": 2, "rot": 0, "mirror": false, "params": {} },
+      { "id": "GND", "of": "builtin/gnd", "x": 18, "y": 30, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q1", "of": "builtin/pmos", "x": 14, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q2", "of": "builtin/pmos", "x": 22, "y": 6, "rot": 0, "mirror": true, "params": {} },
+      { "id": "Q3", "of": "builtin/pmos", "x": 18, "y": 13, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q4", "of": "builtin/nmos", "x": 14, "y": 20, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q5", "of": "builtin/nmos", "x": 14, "y": 26, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q6", "of": "builtin/nmos", "x": 22, "y": 23, "rot": 0, "mirror": true, "params": {} }
+    ],
+    "wires": [
+      { "points": [[18, 2], [18, 3]] },
+      { "points": [[18, 3], [14, 3], [14, 4]] },
+      { "points": [[18, 3], [22, 3], [22, 4]] },
+      { "points": [[14, 8], [14, 9], [18, 9]] },
+      { "points": [[18, 9], [22, 9], [22, 8]] },
+      { "points": [[18, 9], [18, 11]] },
+      { "points": [[18, 15], [18, 17]] },
+      { "points": [[18, 17], [14, 17], [14, 18]] },
+      { "points": [[18, 17], [22, 17]] },
+      { "points": [[22, 17], [22, 21]] },
+      { "points": [[22, 17], [31, 17]] },
+      { "points": [[14, 22], [14, 24]] },
+      { "points": [[14, 28], [14, 29], [18, 29]] },
+      { "points": [[18, 29], [22, 29], [22, 25]] },
+      { "points": [[18, 29], [18, 30]] },
+      { "points": [[5, 20], [9, 20]] },
+      { "points": [[9, 20], [12, 20]] },
+      { "points": [[9, 20], [9, 6], [12, 6]] },
+      { "points": [[5, 26], [12, 26]] },
+      { "points": [[31, 28], [27, 28], [27, 23], [24, 23]] },
+      { "points": [[24, 6], [28, 6]] },
+      { "points": [[16, 13], [12, 13]] }
+    ],
+    "labels": [
+      { "net": "B", "x": 7, "y": 26 },
+      { "net": "C", "x": 28, "y": 28 },
+      { "net": "B", "x": 25, "y": 6 },
+      { "net": "C", "x": 12, "y": 13 }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "name": "bus_decoder",
+  "description": "Display that shows several wires as one number. The highest bit is on the left.",
+  "builtin": {
+    "kind": "bus_decoder",
+    "params": [
+      { "name": "bits", "type": "integer", "default": 4, "min": 1, "max": 64 },
+      { "name": "radix", "type": "choice", "default": "Hexadecimal", "options": ["Hexadecimal", "Decimal", "Signed decimal", "Binary"] }
+    ]
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": -3, "y": -5, "w": 5, "h": 4 },
+      { "type": "rect", "x": -2.65, "y": -4.15, "w": 4.3, "h": 1.9, "corner": 0.4 },
+      { "type": "line", "points": [[-2, 0], [-2, -1]] },
+      { "type": "text", "x": -2, "y": -1.6, "text": "3", "size": 0.6, "align": "center" },
+      { "type": "line", "points": [[-1, 0], [-1, -1]] },
+      { "type": "text", "x": -1, "y": -1.6, "text": "2", "size": 0.6, "align": "center" },
+      { "type": "line", "points": [[0, 0], [0, -1]] },
+      { "type": "text", "x": 0, "y": -1.6, "text": "1", "size": 0.6, "align": "center" },
+      { "type": "line", "points": [[1, 0], [1, -1]] },
+      { "type": "text", "x": 1, "y": -1.6, "text": "0", "size": 0.6, "align": "center" }
+    ],
+    "pins": [
+      { "name": "D3", "dir": "in", "x": -2, "y": 0 },
+      { "name": "D2", "dir": "in", "x": -1, "y": 0 },
+      { "name": "D1", "dir": "in", "x": 0, "y": 0 },
+      { "name": "D0", "dir": "in", "x": 1, "y": 0 }
+    ]
+  }
+}

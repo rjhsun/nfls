@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": "inverter",
+  "description": "IN switches between 0 and 1, and OUT is always the opposite. Double-click U1 to see the transistors inside, even during a run. Turn on View > Wire values to see which transistor is on.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 5, "h": 2 },
+      { "type": "text", "x": 2.5, "y": -0.7, "text": "inverter", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 6, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "./my_inverter", "x": 18, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "IN", "of": "builtin/wave_probe", "x": 11, "y": 2, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "OUT", "of": "builtin/wave_probe", "x": 26, "y": 10, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "L1", "of": "builtin/lamp", "x": 26, "y": 6, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 6], [9, 6]] },
+      { "points": [[9, 6], [15, 6]] },
+      { "points": [[9, 6], [9, 2], [11, 2]] },
+      { "points": [[21, 6], [24, 6]] },
+      { "points": [[24, 6], [26, 6]] },
+      { "points": [[24, 6], [24, 10], [26, 10]] }
+    ],
+    "labels": []
+  }
+}

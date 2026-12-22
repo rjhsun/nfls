@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": "not",
+  "description": "Inverter. The output is the opposite of the input.",
+  "builtin": {
+    "kind": "not",
+    "params": [
+      { "name": "delay", "type": "integer", "default": 1, "min": 1, "max": 1000000, "unit": "ns" }
+    ]
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[-2, -1.5], [1.5, 0], [-2, 1.5], [-2, -1.5]] },
+      { "type": "circle", "x": 1.75, "y": 0, "r": 0.25 },
+      { "type": "line", "points": [[-3, 0], [-2, 0]] },
+      { "type": "line", "points": [[2, 0], [3, 0]] }
+    ],
+    "pins": [
+      { "name": "A", "dir": "in", "x": -3, "y": 0 },
+      { "name": "Y", "dir": "out", "x": 3, "y": 0 }
+    ]
+  }
+}

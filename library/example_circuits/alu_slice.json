@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "name": "alu_slice",
+  "description": "One bit of the part of a processor that calculates. All four operations are always worked out. OP1 and OP0 choose AND, OR, XOR or ADD as the result.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 6, "h": 2 },
+      { "type": "text", "x": 3, "y": -0.7, "text": "alu_slice", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 4, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "A", "of": "builtin/wave_probe", "x": 14, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 8, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "B", "of": "builtin/wave_probe", "x": 14, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 12, "rot": 0, "mirror": false, "params": { "frequency": 250000, "duty": 50, "delay": 0 } },
+      { "id": "CIN", "of": "builtin/wave_probe", "x": 14, "y": 12, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "P4", "of": "builtin/pulse", "x": 4, "y": 16, "rot": 0, "mirror": false, "params": { "frequency": 125000, "duty": 50, "delay": 0 } },
+      { "id": "OP0", "of": "builtin/wave_probe", "x": 14, "y": 16, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "P5", "of": "builtin/pulse", "x": 4, "y": 20, "rot": 0, "mirror": false, "params": { "frequency": 62500, "duty": 50, "delay": 0 } },
+      { "id": "OP1", "of": "builtin/wave_probe", "x": 14, "y": 20, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } },
+      { "id": "U1", "of": "builtin/and2", "x": 32, "y": 4, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/or2", "x": 32, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U3", "of": "builtin/xor2", "x": 32, "y": 16, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U4", "of": "./my_full_adder", "x": 30, "y": 21, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U5", "of": "builtin/mux4", "x": 51, "y": 13, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Y", "of": "builtin/wave_probe", "x": 59, "y": 13, "rot": 0, "mirror": false, "params": { "color": "#0e7490" } },
+      { "id": "COUT", "of": "builtin/wave_probe", "x": 59, "y": 24, "rot": 0, "mirror": false, "params": { "color": "#be123c" } }
+    ],
+    "wires": [
+      { "points": [[6, 4], [14, 4]] },
+      { "points": [[6, 8], [14, 8]] },
+      { "points": [[6, 12], [14, 12]] },
+      { "points": [[6, 16], [14, 16]] },
+      { "points": [[6, 20], [14, 20]] },
+      { "points": [[35, 4], [44, 4], [44, 10], [48, 10]] },
+      { "points": [[35, 10], [42, 10], [42, 12], [48, 12]] },
+      { "points": [[35, 16], [42, 16], [42, 14], [48, 14]] },
+      { "points": [[39, 22], [44, 22], [44, 16], [48, 16]] },
+      { "points": [[54, 13], [59, 13]] },
+      { "points": [[39, 24], [59, 24]] },
+      { "points": [[29, 3], [25, 3]] },
+      { "points": [[29, 5], [25, 5]] },
+      { "points": [[29, 9], [25, 9]] },
+      { "points": [[29, 11], [25, 11]] },
+      { "points": [[29, 15], [25, 15]] },
+      { "points": [[29, 17], [25, 17]] },
+      { "points": [[29, 22], [25, 22]] },
+      { "points": [[29, 24], [25, 24]] },
+      { "points": [[29, 26], [25, 26]] },
+      { "points": [[52, 18], [52, 21]] },
+      { "points": [[50, 18], [50, 21]] }
+    ],
+    "labels": [
+      { "net": "A", "x": 8, "y": 4 },
+      { "net": "B", "x": 8, "y": 8 },
+      { "net": "CIN", "x": 8, "y": 12 },
+      { "net": "OP0", "x": 8, "y": 16 },
+      { "net": "OP1", "x": 8, "y": 20 },
+      { "net": "A", "x": 25, "y": 3 },
+      { "net": "B", "x": 25, "y": 5 },
+      { "net": "A", "x": 25, "y": 9 },
+      { "net": "B", "x": 25, "y": 11 },
+      { "net": "A", "x": 25, "y": 15 },
+      { "net": "B", "x": 25, "y": 17 },
+      { "net": "A", "x": 25, "y": 22 },
+      { "net": "B", "x": 25, "y": 24 },
+      { "net": "CIN", "x": 25, "y": 26 },
+      { "net": "OP0", "x": 52, "y": 21 },
+      { "net": "OP1", "x": 50, "y": 21 }
+    ]
+  }
+}

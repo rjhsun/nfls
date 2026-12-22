@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "name": "synchronizer",
+  "description": "IN doesn't follow CLK, so it sometimes changes just before CLK rises. This breaks the setup time of U1, and a warning is expected. Q1 is then X until it settles to 0 or 1. U2 waits a whole clock period before it looks at Q1, so Q2 is clean. Real flip-flops settle much faster. Turn on Ideal for U1 to compare.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 8, "h": 2 },
+      { "type": "text", "x": 4, "y": -0.7, "text": "synchronizer", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 7, "rot": 0, "mirror": false, "params": { "frequency": 312500, "duty": 50, "delay": 850 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 15, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "builtin/dff", "x": 24, "y": 8, "rot": 0, "mirror": false, "params": { "ideal": 0, "setup": 100, "hold": 1, "settle": 100 } },
+      { "id": "U2", "of": "builtin/dff", "x": 40, "y": 8, "rot": 0, "mirror": false, "params": { "ideal": 0, "setup": 100, "hold": 1, "settle": 100 } },
+      { "id": "IN", "of": "builtin/wave_probe", "x": 11, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "CLK", "of": "builtin/wave_probe", "x": 11, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "Q1", "of": "builtin/wave_probe", "x": 32, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "Q2", "of": "builtin/wave_probe", "x": 48, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "L1", "of": "builtin/lamp", "x": 48, "y": 7, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 7], [9, 7]] },
+      { "points": [[9, 7], [21, 7]] },
+      { "points": [[9, 7], [9, 3], [11, 3]] },
+      { "points": [[6, 15], [9, 15]] },
+      { "points": [[9, 15], [17, 15]] },
+      { "points": [[9, 15], [9, 19], [11, 19]] },
+      { "points": [[17, 15], [17, 9], [21, 9]] },
+      { "points": [[17, 15], [33, 15], [33, 9], [37, 9]] },
+      { "points": [[27, 7], [30, 7]] },
+      { "points": [[30, 7], [37, 7]] },
+      { "points": [[30, 7], [30, 3], [32, 3]] },
+      { "points": [[43, 7], [46, 7]] },
+      { "points": [[46, 7], [48, 7]] },
+      { "points": [[46, 7], [46, 3], [48, 3]] }
+    ],
+    "labels": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "name": "xor2",
+  "description": "1 when the inputs differ.",
+  "builtin": {
+    "kind": "xor2",
+    "params": [
+      { "name": "delay", "type": "integer", "default": 1, "min": 1, "max": 1000000, "unit": "ns" }
+    ]
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[-2, -1.5], [-1, -1.5]] },
+      { "type": "arc", "x": -1, "y": 2.25, "r": 3.75, "start": 270, "end": 323.13 },
+      { "type": "line", "points": [[-2, 1.5], [-1, 1.5]] },
+      { "type": "arc", "x": -1, "y": -2.25, "r": 3.75, "start": 36.87, "end": 90 },
+      { "type": "arc", "x": -4, "y": 0, "r": 2.5, "start": -36.87, "end": 36.87 },
+      { "type": "arc", "x": -4.5, "y": 0, "r": 2.5, "start": -36.87, "end": 36.87 },
+      { "type": "line", "points": [[-3, -1], [-2.209, -1]] },
+      { "type": "line", "points": [[-3, 1], [-2.209, 1]] },
+      { "type": "line", "points": [[2, 0], [3, 0]] }
+    ],
+    "pins": [
+      { "name": "A", "dir": "in", "x": -3, "y": -1 },
+      { "name": "B", "dir": "in", "x": -3, "y": 1 },
+      { "name": "Y", "dir": "out", "x": 3, "y": 0 }
+    ]
+  }
+}

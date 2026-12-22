@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "name": "sequence_detector",
+  "description": "Looks for 1, 0, 1 in the bits of X, one bit per clock pulse. Two flip-flops remember how much of the sequence has appeared. FOUND is 1 after the last bit. The end of one match can be the start of the next.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 11, "h": 2 },
+      { "type": "text", "x": 5.5, "y": -0.7, "text": "sequence_detector", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 7, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "CLK", "of": "builtin/wave_probe", "x": 14, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "GND", "of": "builtin/gnd", "x": 15, "y": 9, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U1", "of": "./my_counter4", "x": 18, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/xor2", "x": 46, "y": 8, "rot": 0, "mirror": false, "params": {} },
+      { "id": "X", "of": "builtin/wave_probe", "x": 58, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "U3", "of": "builtin/not", "x": 16, "y": 24, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U4", "of": "builtin/and2", "x": 28, "y": 25, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U5", "of": "builtin/not", "x": 16, "y": 33, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U6", "of": "builtin/and2", "x": 28, "y": 34, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U7", "of": "builtin/and2", "x": 40, "y": 35, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U8", "of": "builtin/or2", "x": 52, "y": 27, "rot": 0, "mirror": false, "params": {} },
+      { "id": "S1", "of": "builtin/dff", "x": 65, "y": 28, "rot": 0, "mirror": false, "params": {} },
+      { "id": "S0", "of": "builtin/dff", "x": 65, "y": 37, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U9", "of": "builtin/and2", "x": 80, "y": 28, "rot": 0, "mirror": false, "params": {} },
+      { "id": "FOUND", "of": "builtin/wave_probe", "x": 88, "y": 28, "rot": 0, "mirror": false, "params": { "color": "#15803d" } }
+    ],
+    "wires": [
+      { "points": [[6, 7], [11, 7]] },
+      { "points": [[11, 7], [17, 7]] },
+      { "points": [[11, 7], [11, 3], [14, 3]] },
+      { "points": [[17, 9], [15, 9]] },
+      { "points": [[49, 8], [58, 8]] },
+      { "points": [[19, 24], [25, 24]] },
+      { "points": [[19, 33], [25, 33]] },
+      { "points": [[31, 34], [37, 34]] },
+      { "points": [[31, 25], [47, 25], [47, 26], [49, 26]] },
+      { "points": [[43, 35], [47, 35], [47, 28], [49, 28]] },
+      { "points": [[55, 27], [62, 27]] },
+      { "points": [[83, 28], [88, 28]] },
+      { "points": [[26, 7], [30, 7]] },
+      { "points": [[26, 11], [30, 11]] },
+      { "points": [[43, 7], [39, 7]] },
+      { "points": [[43, 9], [39, 9]] },
+      { "points": [[13, 24], [9, 24]] },
+      { "points": [[25, 26], [21, 26]] },
+      { "points": [[13, 33], [9, 33]] },
+      { "points": [[25, 35], [21, 35]] },
+      { "points": [[37, 36], [33, 36]] },
+      { "points": [[62, 29], [58, 29]] },
+      { "points": [[62, 38], [58, 38]] },
+      { "points": [[62, 36], [58, 36]] },
+      { "points": [[68, 27], [72, 27]] },
+      { "points": [[68, 36], [72, 36]] },
+      { "points": [[77, 27], [73, 27]] },
+      { "points": [[77, 29], [73, 29]] }
+    ],
+    "labels": [
+      { "net": "CLK", "x": 7, "y": 7 },
+      { "net": "X", "x": 51, "y": 8 },
+      { "net": "Q0", "x": 27, "y": 7 },
+      { "net": "Q2", "x": 27, "y": 11 },
+      { "net": "Q0", "x": 39, "y": 7 },
+      { "net": "Q2", "x": 39, "y": 9 },
+      { "net": "X", "x": 9, "y": 24 },
+      { "net": "S0", "x": 21, "y": 26 },
+      { "net": "S0", "x": 9, "y": 33 },
+      { "net": "X", "x": 21, "y": 35 },
+      { "net": "S1", "x": 33, "y": 36 },
+      { "net": "CLK", "x": 58, "y": 29 },
+      { "net": "CLK", "x": 58, "y": 38 },
+      { "net": "X", "x": 58, "y": 36 },
+      { "net": "S1", "x": 69, "y": 27 },
+      { "net": "S0", "x": 69, "y": 36 },
+      { "net": "S1", "x": 73, "y": 27 },
+      { "net": "S0", "x": 73, "y": 29 }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "name": "pmos",
+  "description": "Switch that is on when its gate is 0.",
+  "builtin": {
+    "kind": "pmos",
+    "params": []
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[-2, 0], [-1.5, 0]] },
+      { "type": "circle", "x": -1.25, "y": 0, "r": 0.25 },
+      { "type": "line", "points": [[-1, -1], [-1, 1]] },
+      { "type": "line", "points": [[-0.6, -1], [-0.6, 1]] },
+      { "type": "line", "points": [[-0.6, -1], [0, -1], [0, -2]] },
+      { "type": "line", "points": [[-0.6, 1], [0, 1], [0, 2]] }
+    ],
+    "pins": [
+      { "name": "G", "dir": "in", "x": -2, "y": 0 },
+      { "name": "D", "dir": "inout", "x": 0, "y": 2 },
+      { "name": "S", "dir": "inout", "x": 0, "y": -2 }
+    ]
+  }
+}

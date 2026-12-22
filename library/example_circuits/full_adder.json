@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "name": "full_adder",
+  "description": "Adds three bits, which go through all eight combinations. SUM is the ones of the result and COUT is the twos. Two inputs at 1 turn on COUT alone. Three inputs at 1 turn on both.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 6, "h": 2 },
+      { "type": "text", "x": 3, "y": -0.7, "text": "full_adder", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 5, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 9, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 13, "rot": 0, "mirror": false, "params": { "frequency": 250000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "./my_full_adder", "x": 24, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "A", "of": "builtin/wave_probe", "x": 11, "y": -1, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "B", "of": "builtin/wave_probe", "x": 13, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "CIN", "of": "builtin/wave_probe", "x": 11, "y": 16, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "SUM", "of": "builtin/wave_probe", "x": 38, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "COUT", "of": "builtin/wave_probe", "x": 38, "y": 23, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } },
+      { "id": "L1", "of": "builtin/lamp", "x": 38, "y": 7, "rot": 0, "mirror": false, "params": {} },
+      { "id": "L2", "of": "builtin/lamp", "x": 38, "y": 11, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 5], [9, 5]] },
+      { "points": [[9, 5], [20, 5], [20, 7], [23, 7]] },
+      { "points": [[9, 5], [9, -1], [11, -1]] },
+      { "points": [[6, 9], [11, 9]] },
+      { "points": [[11, 9], [23, 9]] },
+      { "points": [[11, 9], [11, 3], [13, 3]] },
+      { "points": [[6, 13], [9, 13]] },
+      { "points": [[9, 13], [20, 13], [20, 11], [23, 11]] },
+      { "points": [[9, 13], [9, 16], [11, 16]] },
+      { "points": [[33, 7], [36, 7]] },
+      { "points": [[36, 7], [38, 7]] },
+      { "points": [[36, 7], [36, 19], [38, 19]] },
+      { "points": [[33, 9], [35, 9], [35, 11]] },
+      { "points": [[35, 11], [38, 11]] },
+      { "points": [[35, 11], [35, 23], [38, 23]] }
+    ],
+    "labels": []
+  }
+}

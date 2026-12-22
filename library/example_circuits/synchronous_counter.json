@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "name": "synchronous_counter",
+  "description": "Counts from 0 to 15. All flip-flops share one clock, so all bits change at the same moment. Compare it with the ripple counter. Click CLR to hold it at 0. Double-click U1 to see how it works.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 12, "h": 2 },
+      { "type": "text", "x": 6, "y": -0.7, "text": "synchronous_counter", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "COUNT", "of": "builtin/bus_decoder", "x": 54, "y": 7, "rot": 0, "mirror": false, "params": { "bits": 4, "radix": "Decimal" } },
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 7, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "./my_counter4", "x": 22, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "CLK", "of": "builtin/wave_probe", "x": 11, "y": -2, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "Q0", "of": "builtin/wave_probe", "x": 39, "y": 2, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "Q1", "of": "builtin/wave_probe", "x": 39, "y": 6, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "Q2", "of": "builtin/wave_probe", "x": 39, "y": 10, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "Q3", "of": "builtin/wave_probe", "x": 39, "y": 14, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } },
+      { "id": "CLR", "of": "builtin/toggle", "x": 4, "y": 13, "rot": 0, "mirror": false, "params": { "initial": 0 } }
+    ],
+    "wires": [
+      { "points": [[6, 7], [9, 7]] },
+      { "points": [[9, 7], [21, 7]] },
+      { "points": [[9, 7], [9, -2], [11, -2]] },
+      { "points": [[30, 7], [32, 7], [32, 2], [39, 2]] },
+      { "points": [[30, 9], [33, 9], [33, 6], [39, 6]] },
+      { "points": [[30, 11], [34, 11], [34, 10], [39, 10]] },
+      { "points": [[30, 13], [34, 13], [34, 14], [39, 14]] },
+      { "points": [[6, 13], [17, 13], [17, 9], [21, 9]] },
+      { "points": [[52, 7], [52, 10]] },
+      { "points": [[53, 7], [53, 10]] },
+      { "points": [[54, 7], [54, 10]] },
+      { "points": [[55, 7], [55, 10]] }
+    ],
+    "labels": [
+      { "net": "Q0", "x": 36, "y": 2 },
+      { "net": "Q1", "x": 36, "y": 6 },
+      { "net": "Q2", "x": 36, "y": 10 },
+      { "net": "Q3", "x": 36, "y": 14 },
+      { "net": "Q3", "x": 52, "y": 10 },
+      { "net": "Q2", "x": 53, "y": 10 },
+      { "net": "Q1", "x": 54, "y": 10 },
+      { "net": "Q0", "x": 55, "y": 10 }
+    ]
+  }
+}

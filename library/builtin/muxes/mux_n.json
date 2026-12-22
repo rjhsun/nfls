@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "name": "mux_n",
+  "description": "The number on the select inputs chooses which data input goes to Y. S0 is the lowest bit. A number that is too high chooses the last input. The number of data inputs is adjustable.",
+  "builtin": {
+    "kind": "mux_n",
+    "params": [
+      { "name": "inputs", "type": "integer", "default": 8, "min": 2, "max": 64 }
+    ]
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[-2, -4], [2, -3], [2, 5], [-2, 6], [-2, -4]] },
+      { "type": "line", "points": [[-3, -3], [-2, -3]] },
+      { "type": "text", "x": -1.7, "y": -3, "text": "0", "size": 0.7, "align": "left" },
+      { "type": "line", "points": [[-3, -2], [-2, -2]] },
+      { "type": "text", "x": -1.7, "y": -2, "text": "1", "size": 0.7, "align": "left" },
+      { "type": "line", "points": [[-3, -1], [-2, -1]] },
+      { "type": "text", "x": -1.7, "y": -1, "text": "2", "size": 0.7, "align": "left" },
+      { "type": "line", "points": [[-3, 0], [-2, 0]] },
+      { "type": "text", "x": -1.7, "y": 0, "text": "3", "size": 0.7, "align": "left" },
+      { "type": "line", "points": [[-3, 1], [-2, 1]] },
+      { "type": "text", "x": -1.7, "y": 1, "text": "4", "size": 0.7, "align": "left" },
+      { "type": "line", "points": [[-3, 2], [-2, 2]] },
+      { "type": "text", "x": -1.7, "y": 2, "text": "5", "size": 0.7, "align": "left" },
+      { "type": "line", "points": [[-3, 3], [-2, 3]] },
+      { "type": "text", "x": -1.7, "y": 3, "text": "6", "size": 0.7, "align": "left" },
+      { "type": "line", "points": [[-3, 4], [-2, 4]] },
+      { "type": "text", "x": -1.7, "y": 4, "text": "7", "size": 0.7, "align": "left" },
+      { "type": "line", "points": [[1, 6], [1, 5.25]] },
+      { "type": "text", "x": 1, "y": 4.65, "text": "S0", "size": 0.6, "align": "center" },
+      { "type": "line", "points": [[0, 6], [0, 5.5]] },
+      { "type": "text", "x": 0, "y": 4.9, "text": "S1", "size": 0.6, "align": "center" },
+      { "type": "line", "points": [[-1, 6], [-1, 5.75]] },
+      { "type": "text", "x": -1, "y": 5.15, "text": "S2", "size": 0.6, "align": "center" },
+      { "type": "line", "points": [[2, 0], [3, 0]] }
+    ],
+    "pins": [
+      { "name": "D0", "dir": "in", "x": -3, "y": -3 },
+      { "name": "D1", "dir": "in", "x": -3, "y": -2 },
+      { "name": "D2", "dir": "in", "x": -3, "y": -1 },
+      { "name": "D3", "dir": "in", "x": -3, "y": 0 },
+      { "name": "D4", "dir": "in", "x": -3, "y": 1 },
+      { "name": "D5", "dir": "in", "x": -3, "y": 2 },
+      { "name": "D6", "dir": "in", "x": -3, "y": 3 },
+      { "name": "D7", "dir": "in", "x": -3, "y": 4 },
+      { "name": "S0", "dir": "in", "x": 1, "y": 6 },
+      { "name": "S1", "dir": "in", "x": 0, "y": 6 },
+      { "name": "S2", "dir": "in", "x": -1, "y": 6 },
+      { "name": "Y", "dir": "out", "x": 3, "y": 0 }
+    ]
+  }
+}

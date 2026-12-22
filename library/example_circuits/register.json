@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "name": "register",
+  "description": "Stores a number of four bits. DATA counts all the time. STORED takes its value at the rising edge of CLK while EN is 1, and holds it in between. Stop and select the register to change its width.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 5, "h": 2 },
+      { "type": "text", "x": 2.5, "y": -0.7, "text": "register", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "DATA", "of": "builtin/bus_decoder", "x": 18, "y": 27, "rot": 0, "mirror": false, "params": { "bits": 4, "radix": "Decimal" } },
+      { "id": "STORED", "of": "builtin/bus_decoder", "x": 44, "y": 27, "rot": 0, "mirror": false, "params": { "bits": 4, "radix": "Decimal" } },
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 7, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 17, "rot": 0, "mirror": false, "params": { "frequency": 200000, "duty": 20, "delay": 0 } },
+      { "id": "CLK", "of": "builtin/wave_probe", "x": 14, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "LOAD", "of": "builtin/wave_probe", "x": 14, "y": 17, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "GND", "of": "builtin/gnd", "x": 15, "y": 9, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U1", "of": "./my_counter4", "x": 18, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/register_en", "x": 46, "y": 6, "rot": 0, "mirror": false, "params": { "bits": 4 } }
+    ],
+    "wires": [
+      { "points": [[6, 7], [11, 7]] },
+      { "points": [[11, 7], [17, 7]] },
+      { "points": [[11, 7], [11, 3], [14, 3]] },
+      { "points": [[17, 9], [15, 9]] },
+      { "points": [[6, 17], [14, 17]] },
+      { "points": [[16, 27], [16, 30]] },
+      { "points": [[17, 27], [17, 30]] },
+      { "points": [[18, 27], [18, 30]] },
+      { "points": [[19, 27], [19, 30]] },
+      { "points": [[42, 27], [42, 30]] },
+      { "points": [[43, 27], [43, 30]] },
+      { "points": [[44, 27], [44, 30]] },
+      { "points": [[45, 27], [45, 30]] },
+      { "points": [[42, 5], [38, 5]] },
+      { "points": [[42, 6], [38, 6]] },
+      { "points": [[26, 7], [30, 7]] },
+      { "points": [[42, 8], [38, 8]] },
+      { "points": [[50, 8], [54, 8]] },
+      { "points": [[26, 9], [30, 9]] },
+      { "points": [[42, 9], [38, 9]] },
+      { "points": [[50, 9], [54, 9]] },
+      { "points": [[26, 11], [30, 11]] },
+      { "points": [[42, 10], [38, 10]] },
+      { "points": [[50, 10], [54, 10]] },
+      { "points": [[26, 13], [30, 13]] },
+      { "points": [[42, 11], [38, 11]] },
+      { "points": [[50, 11], [54, 11]] }
+    ],
+    "labels": [
+      { "net": "CLK", "x": 7, "y": 7 },
+      { "net": "LOAD", "x": 7, "y": 17 },
+      { "net": "D3", "x": 16, "y": 30 },
+      { "net": "D2", "x": 17, "y": 30 },
+      { "net": "D1", "x": 18, "y": 30 },
+      { "net": "D0", "x": 19, "y": 30 },
+      { "net": "Q3", "x": 42, "y": 30 },
+      { "net": "Q2", "x": 43, "y": 30 },
+      { "net": "Q1", "x": 44, "y": 30 },
+      { "net": "Q0", "x": 45, "y": 30 },
+      { "net": "CLK", "x": 38, "y": 5 },
+      { "net": "LOAD", "x": 38, "y": 6 },
+      { "net": "D0", "x": 27, "y": 7 },
+      { "net": "D0", "x": 38, "y": 8 },
+      { "net": "Q0", "x": 51, "y": 8 },
+      { "net": "D1", "x": 27, "y": 9 },
+      { "net": "D1", "x": 38, "y": 9 },
+      { "net": "Q1", "x": 51, "y": 9 },
+      { "net": "D2", "x": 27, "y": 11 },
+      { "net": "D2", "x": 38, "y": 10 },
+      { "net": "Q2", "x": 51, "y": 10 },
+      { "net": "D3", "x": 27, "y": 13 },
+      { "net": "D3", "x": 38, "y": 11 },
+      { "net": "Q3", "x": 51, "y": 11 }
+    ]
+  }
+}

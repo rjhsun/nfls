@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "name": "ring_counter",
+  "description": "A single 1 goes around in a circle. Each output is on for one clock period out of four. The NOR gate adds a new 1 when Q0, Q1 and Q2 are all 0. This also starts the circle.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 8, "h": 2 },
+      { "type": "text", "x": 4, "y": -0.7, "text": "ring_counter", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "BITS", "of": "builtin/bus_decoder", "x": 30, "y": -8, "rot": 0, "mirror": false, "params": { "bits": 4, "radix": "Binary" } },
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 16, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "CLK", "of": "builtin/wave_probe", "x": 10, "y": 20, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "U1", "of": "builtin/dff", "x": 20, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q0", "of": "builtin/wave_probe", "x": 28, "y": 20, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "U2", "of": "builtin/dff", "x": 36, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q1", "of": "builtin/wave_probe", "x": 44, "y": 20, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "U3", "of": "builtin/dff", "x": 52, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q2", "of": "builtin/wave_probe", "x": 60, "y": 20, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "U4", "of": "builtin/dff", "x": 68, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q3", "of": "builtin/wave_probe", "x": 76, "y": 20, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } },
+      { "id": "U5", "of": "builtin/nor3", "x": 46, "y": 0, "rot": 0, "mirror": true, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 16], [8, 16]] },
+      { "points": [[8, 16], [15, 16]] },
+      { "points": [[8, 16], [8, 20], [10, 20]] },
+      { "points": [[15, 16], [31, 16]] },
+      { "points": [[15, 16], [15, 11], [17, 11]] },
+      { "points": [[31, 16], [47, 16]] },
+      { "points": [[31, 16], [31, 11], [33, 11]] },
+      { "points": [[47, 16], [63, 16], [63, 11], [65, 11]] },
+      { "points": [[47, 16], [47, 11], [49, 11]] },
+      { "points": [[23, 9], [26, 9]] },
+      { "points": [[26, 9], [26, 20], [28, 20]] },
+      { "points": [[26, 9], [33, 9]] },
+      { "points": [[26, 9], [26, 4], [53, 4], [53, -1], [49, -1]] },
+      { "points": [[39, 9], [42, 9]] },
+      { "points": [[42, 9], [42, 20], [44, 20]] },
+      { "points": [[42, 9], [49, 9]] },
+      { "points": [[42, 9], [42, 5], [55, 5], [55, 0], [49, 0]] },
+      { "points": [[55, 9], [58, 9]] },
+      { "points": [[58, 9], [58, 20], [60, 20]] },
+      { "points": [[58, 9], [65, 9]] },
+      { "points": [[58, 9], [58, 1], [49, 1]] },
+      { "points": [[71, 9], [74, 9], [74, 20], [76, 20]] },
+      { "points": [[43, 0], [14, 0], [14, 9], [17, 9]] },
+      { "points": [[28, -8], [28, -5]] },
+      { "points": [[29, -8], [29, -5]] },
+      { "points": [[30, -8], [30, -5]] },
+      { "points": [[31, -8], [31, -5]] }
+    ],
+    "labels": [
+      { "net": "Q0", "x": 26, "y": 13 },
+      { "net": "Q1", "x": 42, "y": 13 },
+      { "net": "Q2", "x": 58, "y": 13 },
+      { "net": "Q3", "x": 74, "y": 13 },
+      { "net": "Q0", "x": 28, "y": -5 },
+      { "net": "Q1", "x": 29, "y": -5 },
+      { "net": "Q2", "x": 30, "y": -5 },
+      { "net": "Q3", "x": 31, "y": -5 }
+    ]
+  }
+}

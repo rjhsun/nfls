@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "name": "nor3",
+  "description": "0 when at least one input is 1.",
+  "builtin": {
+    "kind": "nor3",
+    "params": [
+      { "name": "delay", "type": "integer", "default": 1, "min": 1, "max": 1000000, "unit": "ns" }
+    ]
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[-2, -1.5], [-1, -1.5]] },
+      { "type": "arc", "x": -1, "y": 1.333, "r": 2.833, "start": 270, "end": 331.928 },
+      { "type": "line", "points": [[-2, 1.5], [-1, 1.5]] },
+      { "type": "arc", "x": -1, "y": -1.333, "r": 2.833, "start": 28.072, "end": 90 },
+      { "type": "arc", "x": -4, "y": 0, "r": 2.5, "start": -36.87, "end": 36.87 },
+      { "type": "circle", "x": 1.75, "y": 0, "r": 0.25 },
+      { "type": "line", "points": [[-3, -1], [-1.709, -1]] },
+      { "type": "line", "points": [[-3, 0], [-1.5, 0]] },
+      { "type": "line", "points": [[-3, 1], [-1.709, 1]] },
+      { "type": "line", "points": [[2, 0], [3, 0]] }
+    ],
+    "pins": [
+      { "name": "A", "dir": "in", "x": -3, "y": -1 },
+      { "name": "B", "dir": "in", "x": -3, "y": 0 },
+      { "name": "C", "dir": "in", "x": -3, "y": 1 },
+      { "name": "Y", "dir": "out", "x": 3, "y": 0 }
+    ]
+  }
+}

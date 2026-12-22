@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>No Frills Logic Simulator</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 5h3M1 11h3M4 3h4a5 5 0 0 1 0 10H4zM13 8h2' fill='white' stroke='%234a4f57' stroke-width='1.6'/></svg>">
+<script>
+// Before anything is drawn, so that the page doesn't flash white in dark mode. app/theme.ts does the rest.
+{
+  let theme;
+  try { theme = localStorage.getItem("nfls.theme"); } catch {}
+  const dark = theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+}
+</script>
+<link rel="stylesheet" href="./app/style.css">
+</head>
+<body>
+<nav id="menus"></nav>
+<div class="tools" id="tools"></div>
+<aside><div class="pal" id="pal"></div><div id="props" class="props"></div><div id="symbol-props" class="props" hidden></div></aside>
+<main><div class="bar"><div id="tabs"></div><div id="views" role="group" aria-label="View"><button data-cmd="schematicView">Schematic</button><button data-cmd="symbolView">Symbol</button></div></div><div id="note" hidden><p></p><button data-close-note aria-label="Close this note">×</button></div><div class="cv"><svg id="sheet" tabindex="0" aria-label="Schematic"></svg><svg id="symbol" class="hide" tabindex="0" aria-label="Symbol"></svg><p id="hint" hidden></p><div id="levels" hidden></div></div><section id="waves" aria-label="Waveforms" hidden></section><ul id="warnings" aria-live="polite" aria-label="Mistakes in the circuit" hidden></ul></main>
+<section id="guide" aria-label="Getting started" hidden></section>
+<footer><span id="status" role="status">Ready</span><button id="problems" hidden></button><span id="xy"></span></footer>
+<script type="module" src="./app/main.ts"></script>
+</body>
+</html>

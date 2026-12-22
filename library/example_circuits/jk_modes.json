@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "name": "jk_modes",
+  "description": "Shows what a JK flip-flop does at each rising edge of CLK. It holds while J and K are 0. J alone sets it and K alone resets it. Both together flip it.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 5, "h": 2 },
+      { "type": "text", "x": 2.5, "y": -0.7, "text": "jk_modes", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 7, "rot": 0, "mirror": false, "params": { "frequency": 250000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 11, "rot": 0, "mirror": false, "params": { "frequency": 125000, "duty": 50, "delay": 0 } },
+      { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 15, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "builtin/jkff", "x": 30, "y": 8, "rot": 0, "mirror": false, "params": {} },
+      { "id": "J", "of": "builtin/wave_probe", "x": 11, "y": 0, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "K", "of": "builtin/wave_probe", "x": 13, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "CLK", "of": "builtin/wave_probe", "x": 11, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "Q", "of": "builtin/wave_probe", "x": 38, "y": 7, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } }
+    ],
+    "wires": [
+      { "points": [[6, 7], [9, 7]] },
+      { "points": [[9, 7], [27, 7]] },
+      { "points": [[9, 7], [9, 0], [11, 0]] },
+      { "points": [[6, 11], [11, 11]] },
+      { "points": [[11, 11], [20, 11], [20, 9], [27, 9]] },
+      { "points": [[11, 11], [11, 4], [13, 4]] },
+      { "points": [[6, 15], [9, 15]] },
+      { "points": [[9, 15], [22, 15], [22, 11], [27, 11]] },
+      { "points": [[9, 15], [9, 19], [11, 19]] },
+      { "points": [[33, 7], [38, 7]] }
+    ],
+    "labels": []
+  }
+}

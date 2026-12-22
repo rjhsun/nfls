@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "pin_out",
+  "description": "An output of this component.",
+  "builtin": {
+    "kind": "pin_out",
+    "params": [
+      { "name": "name", "type": "text", "default": "" }
+    ]
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[0, 0], [1, 0]] },
+      { "type": "line", "points": [[1, -0.7], [2.3, -0.7], [3, 0], [2.3, 0.7], [1, 0.7], [1, -0.7]] }
+    ],
+    "pins": [
+      { "name": "P", "dir": "inout", "x": 0, "y": 0 }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "name": "tgate_mux",
+  "description": "Y follows D0 while S is 0, and D1 while S is 1. Double-click U1 to see the transistors inside, even during a run. Delete one PMOS there and run this testbench again to see a warning.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 6, "h": 2 },
+      { "type": "text", "x": 3, "y": -0.7, "text": "tgate_mux", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 4, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 8, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 14, "rot": 0, "mirror": false, "params": { "frequency": 125000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "./my_tgate_mux", "x": 24, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "D0", "of": "builtin/wave_probe", "x": 11, "y": 0, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "D1", "of": "builtin/wave_probe", "x": 11, "y": 11, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "S", "of": "builtin/wave_probe", "x": 11, "y": 17, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "Y", "of": "builtin/wave_probe", "x": 31, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "L1", "of": "builtin/lamp", "x": 31, "y": 6, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 4], [9, 4]] },
+      { "points": [[9, 4], [16, 4], [16, 5], [22, 5]] },
+      { "points": [[9, 4], [9, 0], [11, 0]] },
+      { "points": [[6, 8], [9, 8]] },
+      { "points": [[9, 8], [18, 8], [18, 7], [22, 7]] },
+      { "points": [[9, 8], [9, 11], [11, 11]] },
+      { "points": [[6, 14], [9, 14]] },
+      { "points": [[9, 14], [24, 14], [24, 9]] },
+      { "points": [[9, 14], [9, 17], [11, 17]] },
+      { "points": [[26, 6], [29, 6]] },
+      { "points": [[29, 6], [31, 6]] },
+      { "points": [[29, 6], [29, 19], [31, 19]] }
+    ],
+    "labels": []
+  }
+}

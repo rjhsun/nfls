@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "lamp",
+  "description": "A light, like an LED. It is on when the wire is 1.",
+  "builtin": {
+    "kind": "lamp",
+    "params": []
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[0, 0], [2, 0]] },
+      { "type": "circle", "x": 3, "y": 0, "r": 1 },
+      { "type": "line", "points": [[2.3, -0.7], [3.7, 0.7]] },
+      { "type": "line", "points": [[2.3, 0.7], [3.7, -0.7]] }
+    ],
+    "pins": [
+      { "name": "A", "dir": "in", "x": 0, "y": 0 }
+    ]
+  }
+}

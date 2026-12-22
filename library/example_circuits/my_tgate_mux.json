@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "name": "my_tgate_mux",
+  "description": "A multiplexer made from two switches. Each switch is an NMOS and a PMOS side by side. The NMOS passes a 0 well, and the PMOS passes a 1 well.",
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[-1, -3], [1, -2], [1, 2], [-1, 3], [-1, -3]] },
+      { "type": "line", "points": [[-2, -1], [-1, -1]] },
+      { "type": "line", "points": [[-2, 1], [-1, 1]] },
+      { "type": "line", "points": [[1, 0], [2, 0]] },
+      { "type": "line", "points": [[0, 3], [0, 2.5]] },
+      { "type": "text", "x": -0.8, "y": -1, "text": "0", "size": 1, "align": "left" },
+      { "type": "text", "x": -0.8, "y": 1, "text": "1", "size": 1, "align": "left" },
+      { "type": "text", "x": 0, "y": 1.9, "text": "S", "size": 0.8, "align": "center" },
+      { "type": "text", "x": 0.4, "y": 0, "text": "my", "size": 0.8, "align": "center" }
+    ],
+    "pins": [
+      { "name": "D0", "dir": "in", "x": -2, "y": -1 },
+      { "name": "D1", "dir": "in", "x": -2, "y": 1 },
+      { "name": "S", "dir": "in", "x": 0, "y": 3 },
+      { "name": "Y", "dir": "out", "x": 2, "y": 0 }
+    ]
+  },
+  "schematic": {
+    "instances": [
+      { "id": "D0", "of": "builtin/pin_in", "x": 6, "y": 8, "rot": 0, "mirror": false, "params": { "name": "D0" } },
+      { "id": "S", "of": "builtin/pin_in", "x": 6, "y": 14, "rot": 0, "mirror": false, "params": { "name": "S" } },
+      { "id": "D1", "of": "builtin/pin_in", "x": 6, "y": 20, "rot": 0, "mirror": false, "params": { "name": "D1" } },
+      { "id": "U1", "of": "builtin/not", "x": 13, "y": 4, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Y", "of": "builtin/pin_out", "x": 34, "y": 14, "rot": 0, "mirror": false, "params": { "name": "Y" } },
+      { "id": "Q1", "of": "builtin/nmos", "x": 24, "y": 6, "rot": 90, "mirror": false, "params": {} },
+      { "id": "Q2", "of": "builtin/pmos", "x": 24, "y": 10, "rot": 270, "mirror": false, "params": {} },
+      { "id": "Q3", "of": "builtin/nmos", "x": 24, "y": 18, "rot": 90, "mirror": false, "params": {} },
+      { "id": "Q4", "of": "builtin/pmos", "x": 24, "y": 22, "rot": 270, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 14], [9, 14]] },
+      { "points": [[9, 14], [24, 14]] },
+      { "points": [[9, 14], [9, 4], [10, 4]] },
+      { "points": [[24, 14], [24, 12]] },
+      { "points": [[24, 14], [24, 16]] },
+      { "points": [[16, 4], [18, 4]] },
+      { "points": [[18, 4], [24, 4]] },
+      { "points": [[18, 4], [18, 24], [24, 24]] },
+      { "points": [[22, 6], [22, 8]] },
+      { "points": [[22, 8], [22, 10]] },
+      { "points": [[22, 8], [6, 8]] },
+      { "points": [[26, 6], [26, 8]] },
+      { "points": [[26, 8], [26, 10]] },
+      { "points": [[26, 8], [30, 8], [30, 14]] },
+      { "points": [[30, 14], [30, 20], [26, 20]] },
+      { "points": [[30, 14], [34, 14]] },
+      { "points": [[26, 20], [26, 18]] },
+      { "points": [[26, 20], [26, 22]] },
+      { "points": [[22, 18], [22, 20]] },
+      { "points": [[22, 20], [22, 22]] },
+      { "points": [[22, 20], [6, 20]] }
+    ],
+    "labels": []
+  }
+}

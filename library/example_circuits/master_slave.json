@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "name": "master_slave",
+  "description": "A flip-flop made from two latches. The first latch follows D while CLK is 0. When CLK rises, the first latch holds and the second one passes its value on. Q only changes at a rising edge.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 8, "h": 2 },
+      { "type": "text", "x": 4, "y": -0.7, "text": "master_slave", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 6, "rot": 0, "mirror": false, "params": { "frequency": 1250000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 11, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "builtin/d_latch", "x": 32, "y": 7, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/d_latch", "x": 46, "y": 7, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U3", "of": "builtin/not", "x": 22, "y": 8, "rot": 0, "mirror": false, "params": {} },
+      { "id": "CLK", "of": "builtin/wave_probe", "x": 11, "y": -2, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "D", "of": "builtin/wave_probe", "x": 15, "y": 2, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "MIDDLE", "of": "builtin/wave_probe", "x": 41, "y": 1, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "Q", "of": "builtin/wave_probe", "x": 54, "y": 6, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } }
+    ],
+    "wires": [
+      { "points": [[6, 6], [13, 6]] },
+      { "points": [[13, 6], [29, 6]] },
+      { "points": [[13, 6], [13, 2], [15, 2]] },
+      { "points": [[6, 11], [9, 11]] },
+      { "points": [[9, 11], [17, 11]] },
+      { "points": [[9, 11], [9, -2], [11, -2]] },
+      { "points": [[17, 11], [40, 11], [40, 8], [43, 8]] },
+      { "points": [[17, 11], [17, 8], [19, 8]] },
+      { "points": [[25, 8], [29, 8]] },
+      { "points": [[35, 6], [38, 6]] },
+      { "points": [[38, 6], [43, 6]] },
+      { "points": [[38, 6], [38, 1], [41, 1]] },
+      { "points": [[49, 6], [54, 6]] }
+    ],
+    "labels": []
+  }
+}

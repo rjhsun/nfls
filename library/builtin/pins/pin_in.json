@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "pin_in",
+  "description": "An input of this component.",
+  "builtin": {
+    "kind": "pin_in",
+    "params": [
+      { "name": "name", "type": "text", "default": "" }
+    ]
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[-3, -0.7], [-1.7, -0.7], [-1, 0], [-1.7, 0.7], [-3, 0.7], [-3, -0.7]] },
+      { "type": "line", "points": [[-1, 0], [0, 0]] }
+    ],
+    "pins": [
+      { "name": "P", "dir": "inout", "x": 0, "y": 0 }
+    ]
+  }
+}

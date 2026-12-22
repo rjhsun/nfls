@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "name": "my_nor",
+  "description": "A NOR gate made from four transistors.",
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[-2, -1.5], [-1, -1.5]] },
+      { "type": "arc", "x": -1, "y": 1.333, "r": 2.833, "start": 270, "end": 331.928 },
+      { "type": "line", "points": [[-2, 1.5], [-1, 1.5]] },
+      { "type": "arc", "x": -1, "y": -1.333, "r": 2.833, "start": 28.072, "end": 90 },
+      { "type": "arc", "x": -4, "y": 0, "r": 2.5, "start": -36.87, "end": 36.87 },
+      { "type": "circle", "x": 1.75, "y": 0, "r": 0.25 },
+      { "type": "line", "points": [[-3, -1], [-1.709, -1]] },
+      { "type": "line", "points": [[-3, 1], [-1.709, 1]] },
+      { "type": "line", "points": [[2, 0], [3, 0]] },
+      { "type": "text", "x": -0.3, "y": 0, "text": "my", "size": 0.8, "align": "center" }
+    ],
+    "pins": [
+      { "name": "A", "dir": "in", "x": -3, "y": -1 },
+      { "name": "B", "dir": "in", "x": -3, "y": 1 },
+      { "name": "Y", "dir": "out", "x": 3, "y": 0 }
+    ]
+  },
+  "schematic": {
+    "instances": [
+      { "id": "A", "of": "builtin/pin_in", "x": 6, "y": 19, "rot": 0, "mirror": false, "params": { "name": "A" } },
+      { "id": "B", "of": "builtin/pin_in", "x": 31, "y": 12, "rot": 0, "mirror": true, "params": { "name": "B" } },
+      { "id": "Y", "of": "builtin/pin_out", "x": 31, "y": 16, "rot": 0, "mirror": false, "params": { "name": "Y" } },
+      { "id": "Q1", "of": "builtin/pmos", "x": 18, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q2", "of": "builtin/pmos", "x": 18, "y": 12, "rot": 0, "mirror": true, "params": {} },
+      { "id": "Q3", "of": "builtin/nmos", "x": 14, "y": 19, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q4", "of": "builtin/nmos", "x": 22, "y": 19, "rot": 0, "mirror": true, "params": {} },
+      { "id": "VDD", "of": "builtin/vdd", "x": 18, "y": 3, "rot": 0, "mirror": false, "params": {} },
+      { "id": "GND", "of": "builtin/gnd", "x": 18, "y": 23, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[18, 3], [18, 4]] },
+      { "points": [[18, 8], [18, 10]] },
+      { "points": [[18, 14], [18, 16]] },
+      { "points": [[18, 16], [14, 16], [14, 17]] },
+      { "points": [[18, 16], [22, 16]] },
+      { "points": [[22, 16], [22, 17]] },
+      { "points": [[22, 16], [31, 16]] },
+      { "points": [[14, 21], [14, 22], [18, 22]] },
+      { "points": [[18, 22], [22, 22], [22, 21]] },
+      { "points": [[18, 22], [18, 23]] },
+      { "points": [[6, 19], [9, 19]] },
+      { "points": [[9, 19], [12, 19]] },
+      { "points": [[9, 19], [9, 6], [16, 6]] },
+      { "points": [[31, 12], [27, 12]] },
+      { "points": [[27, 12], [20, 12]] },
+      { "points": [[27, 12], [27, 19], [24, 19]] }
+    ],
+    "labels": []
+  }
+}

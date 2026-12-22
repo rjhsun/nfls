@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "name": "tristate_bus",
+  "description": "Two senders share one wire. SEL chooses which one drives it, and the other one lets go. Each sender inverts its input. BUS shows the opposite of D1 while SEL is 1, and of D0 while SEL is 0. Double-click U2 to see how it lets go.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 8, "h": 2 },
+      { "type": "text", "x": 4, "y": -0.7, "text": "tristate_bus", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 4, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "D0", "of": "builtin/wave_probe", "x": 14, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 8, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "D1", "of": "builtin/wave_probe", "x": 14, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 12, "rot": 0, "mirror": false, "params": { "frequency": 250000, "duty": 50, "delay": 0 } },
+      { "id": "SEL", "of": "builtin/wave_probe", "x": 14, "y": 12, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "U1", "of": "builtin/not", "x": 27, "y": 11, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "./my_tristate", "x": 36, "y": 4, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U3", "of": "./my_tristate", "x": 36, "y": 12, "rot": 0, "mirror": false, "params": {} },
+      { "id": "BUS", "of": "builtin/wave_probe", "x": 54, "y": 9, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } }
+    ],
+    "wires": [
+      { "points": [[6, 4], [14, 4]] },
+      { "points": [[6, 8], [14, 8]] },
+      { "points": [[6, 12], [14, 12]] },
+      { "points": [[30, 11], [32, 11], [32, 7], [35, 7]] },
+      { "points": [[44, 5], [51, 5], [51, 9]] },
+      { "points": [[51, 9], [54, 9]] },
+      { "points": [[51, 9], [51, 13], [44, 13]] },
+      { "points": [[35, 5], [31, 5]] },
+      { "points": [[24, 11], [20, 11]] },
+      { "points": [[35, 13], [31, 13]] },
+      { "points": [[35, 15], [31, 15]] }
+    ],
+    "labels": [
+      { "net": "D0", "x": 8, "y": 4 },
+      { "net": "D1", "x": 8, "y": 8 },
+      { "net": "SEL", "x": 8, "y": 12 },
+      { "net": "D0", "x": 31, "y": 5 },
+      { "net": "SEL", "x": 20, "y": 11 },
+      { "net": "D1", "x": 31, "y": 13 },
+      { "net": "SEL", "x": 31, "y": 15 }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "gnd",
+  "description": "Constant 0: ground.",
+  "builtin": {
+    "kind": "gnd",
+    "params": []
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[0, 0], [0, 1]] },
+      { "type": "line", "points": [[-1, 1], [1, 1]] },
+      { "type": "line", "points": [[-0.6, 1.4], [0.6, 1.4]] },
+      { "type": "line", "points": [[-0.2, 1.8], [0.2, 1.8]] }
+    ],
+    "pins": [
+      { "name": "Y", "dir": "out", "x": 0, "y": 0 }
+    ]
+  }
+}

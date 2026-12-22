@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "name": "gray_code",
+  "description": "Only one bit of a Gray code changes at each step. In a binary count, several bits can change at once. Each bit is the XOR of two neighbors in the count. The highest bit stays the same.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 6, "h": 2 },
+      { "type": "text", "x": 3, "y": -0.7, "text": "gray_code", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "COUNT", "of": "builtin/bus_decoder", "x": 18, "y": 24, "rot": 0, "mirror": false, "params": { "bits": 4, "radix": "Decimal" } },
+      { "id": "GRAY", "of": "builtin/bus_decoder", "x": 32, "y": 24, "rot": 0, "mirror": false, "params": { "bits": 4, "radix": "Binary" } },
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 7, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "GND", "of": "builtin/gnd", "x": 15, "y": 9, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U1", "of": "./my_counter4", "x": 18, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/xor2", "x": 44, "y": 3, "rot": 0, "mirror": false, "params": {} },
+      { "id": "G0", "of": "builtin/wave_probe", "x": 54, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "U3", "of": "builtin/xor2", "x": 44, "y": 9, "rot": 0, "mirror": false, "params": {} },
+      { "id": "G1", "of": "builtin/wave_probe", "x": 54, "y": 9, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "U4", "of": "builtin/xor2", "x": 44, "y": 15, "rot": 0, "mirror": false, "params": {} },
+      { "id": "G2", "of": "builtin/wave_probe", "x": 54, "y": 15, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "G3", "of": "builtin/wave_probe", "x": 54, "y": 21, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } }
+    ],
+    "wires": [
+      { "points": [[6, 7], [17, 7]] },
+      { "points": [[17, 9], [15, 9]] },
+      { "points": [[47, 3], [54, 3]] },
+      { "points": [[47, 9], [54, 9]] },
+      { "points": [[47, 15], [54, 15]] },
+      { "points": [[37, 21], [54, 21]] },
+      { "points": [[16, 24], [16, 27]] },
+      { "points": [[17, 24], [17, 27]] },
+      { "points": [[18, 24], [18, 27]] },
+      { "points": [[19, 24], [19, 27]] },
+      { "points": [[30, 24], [30, 27]] },
+      { "points": [[31, 24], [31, 27]] },
+      { "points": [[32, 24], [32, 27]] },
+      { "points": [[33, 24], [33, 27]] },
+      { "points": [[26, 7], [30, 7]] },
+      { "points": [[26, 9], [30, 9]] },
+      { "points": [[26, 11], [30, 11]] },
+      { "points": [[26, 13], [30, 13]] },
+      { "points": [[41, 2], [37, 2]] },
+      { "points": [[41, 4], [37, 4]] },
+      { "points": [[41, 8], [37, 8]] },
+      { "points": [[41, 10], [37, 10]] },
+      { "points": [[41, 14], [37, 14]] },
+      { "points": [[41, 16], [37, 16]] }
+    ],
+    "labels": [
+      { "net": "Q3", "x": 37, "y": 21 },
+      { "net": "G0", "x": 48, "y": 3 },
+      { "net": "G1", "x": 48, "y": 9 },
+      { "net": "G2", "x": 48, "y": 15 },
+      { "net": "Q3", "x": 16, "y": 27 },
+      { "net": "Q2", "x": 17, "y": 27 },
+      { "net": "Q1", "x": 18, "y": 27 },
+      { "net": "Q0", "x": 19, "y": 27 },
+      { "net": "Q3", "x": 30, "y": 27 },
+      { "net": "G2", "x": 31, "y": 27 },
+      { "net": "G1", "x": 32, "y": 27 },
+      { "net": "G0", "x": 33, "y": 27 },
+      { "net": "Q0", "x": 27, "y": 7 },
+      { "net": "Q1", "x": 27, "y": 9 },
+      { "net": "Q2", "x": 27, "y": 11 },
+      { "net": "Q3", "x": 27, "y": 13 },
+      { "net": "Q0", "x": 37, "y": 2 },
+      { "net": "Q1", "x": 37, "y": 4 },
+      { "net": "Q1", "x": 37, "y": 8 },
+      { "net": "Q2", "x": 37, "y": 10 },
+      { "net": "Q2", "x": 37, "y": 14 },
+      { "net": "Q3", "x": 37, "y": 16 }
+    ]
+  }
+}

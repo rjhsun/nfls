@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "buffer",
+  "description": "Output equals the input.",
+  "builtin": {
+    "kind": "buffer",
+    "params": [
+      { "name": "delay", "type": "integer", "default": 1, "min": 1, "max": 1000000, "unit": "ns" }
+    ]
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[-2, -1.5], [2, 0], [-2, 1.5], [-2, -1.5]] },
+      { "type": "line", "points": [[-3, 0], [-2, 0]] },
+      { "type": "line", "points": [[2, 0], [3, 0]] }
+    ],
+    "pins": [
+      { "name": "A", "dir": "in", "x": -3, "y": 0 },
+      { "name": "Y", "dir": "out", "x": 3, "y": 0 }
+    ]
+  }
+}

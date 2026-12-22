@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "name": "cmos_nand",
+  "description": "A and B go through all four combinations. Y is 0 only while both are 1. Double-click U1 to see the transistors inside, even during a run.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 6, "h": 2 },
+      { "type": "text", "x": 3, "y": -0.7, "text": "cmos_nand", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 5, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 9, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "./my_nand", "x": 22, "y": 7, "rot": 0, "mirror": false, "params": {} },
+      { "id": "A", "of": "builtin/wave_probe", "x": 11, "y": 1, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "B", "of": "builtin/wave_probe", "x": 11, "y": 13, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "Y", "of": "builtin/wave_probe", "x": 30, "y": 17, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "L1", "of": "builtin/lamp", "x": 30, "y": 7, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 5], [9, 5]] },
+      { "points": [[9, 5], [14, 5], [14, 6], [19, 6]] },
+      { "points": [[9, 5], [9, 1], [11, 1]] },
+      { "points": [[6, 9], [9, 9]] },
+      { "points": [[9, 9], [14, 9], [14, 8], [19, 8]] },
+      { "points": [[9, 9], [9, 13], [11, 13]] },
+      { "points": [[25, 7], [28, 7]] },
+      { "points": [[28, 7], [30, 7]] },
+      { "points": [[28, 7], [28, 17], [30, 17]] }
+    ],
+    "labels": []
+  }
+}

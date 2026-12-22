@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "name": "my_xor",
+  "description": "An XOR gate made from four copies of my_nand.",
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[-2, -1.5], [-1, -1.5]] },
+      { "type": "arc", "x": -1, "y": 2.25, "r": 3.75, "start": 270, "end": 323.13 },
+      { "type": "line", "points": [[-2, 1.5], [-1, 1.5]] },
+      { "type": "arc", "x": -1, "y": -2.25, "r": 3.75, "start": 36.87, "end": 90 },
+      { "type": "arc", "x": -4, "y": 0, "r": 2.5, "start": -36.87, "end": 36.87 },
+      { "type": "arc", "x": -4.5, "y": 0, "r": 2.5, "start": -36.87, "end": 36.87 },
+      { "type": "line", "points": [[-3, -1], [-2.209, -1]] },
+      { "type": "line", "points": [[-3, 1], [-2.209, 1]] },
+      { "type": "line", "points": [[2, 0], [3, 0]] },
+      { "type": "text", "x": -0.2, "y": 0, "text": "my", "size": 0.8, "align": "center" }
+    ],
+    "pins": [
+      { "name": "A", "dir": "in", "x": -3, "y": -1 },
+      { "name": "B", "dir": "in", "x": -3, "y": 1 },
+      { "name": "Y", "dir": "out", "x": 3, "y": 0 }
+    ]
+  },
+  "schematic": {
+    "instances": [
+      { "id": "A", "of": "builtin/pin_in", "x": 6, "y": 4, "rot": 0, "mirror": false, "params": { "name": "A" } },
+      { "id": "B", "of": "builtin/pin_in", "x": 6, "y": 16, "rot": 0, "mirror": false, "params": { "name": "B" } },
+      { "id": "U1", "of": "./my_nand", "x": 16, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "./my_nand", "x": 28, "y": 5, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U3", "of": "./my_nand", "x": 28, "y": 15, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U4", "of": "./my_nand", "x": 40, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Y", "of": "builtin/pin_out", "x": 47, "y": 10, "rot": 0, "mirror": false, "params": { "name": "Y" } }
+    ],
+    "wires": [
+      { "points": [[6, 4], [10, 4]] },
+      { "points": [[10, 4], [25, 4]] },
+      { "points": [[10, 4], [10, 9], [13, 9]] },
+      { "points": [[6, 16], [10, 16]] },
+      { "points": [[10, 16], [25, 16]] },
+      { "points": [[10, 16], [10, 11], [13, 11]] },
+      { "points": [[19, 10], [22, 10]] },
+      { "points": [[22, 10], [22, 6], [25, 6]] },
+      { "points": [[22, 10], [22, 14], [25, 14]] },
+      { "points": [[31, 5], [34, 5], [34, 9], [37, 9]] },
+      { "points": [[31, 15], [34, 15], [34, 11], [37, 11]] },
+      { "points": [[43, 10], [47, 10]] }
+    ],
+    "labels": []
+  }
+}

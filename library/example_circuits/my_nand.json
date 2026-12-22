@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "name": "my_nand",
+  "description": "A NAND gate made from four transistors.",
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[0, -1.5], [-2, -1.5], [-2, 1.5], [0, 1.5]] },
+      { "type": "arc", "x": 0, "y": 0, "r": 1.5, "start": 270, "end": 90 },
+      { "type": "circle", "x": 1.75, "y": 0, "r": 0.25 },
+      { "type": "line", "points": [[-3, -1], [-2, -1]] },
+      { "type": "line", "points": [[-3, 1], [-2, 1]] },
+      { "type": "line", "points": [[2, 0], [3, 0]] },
+      { "type": "text", "x": -0.4, "y": 0, "text": "my", "size": 0.8, "align": "center" }
+    ],
+    "pins": [
+      { "name": "A", "dir": "in", "x": -3, "y": -1 },
+      { "name": "B", "dir": "in", "x": -3, "y": 1 },
+      { "name": "Y", "dir": "out", "x": 3, "y": 0 }
+    ]
+  },
+  "schematic": {
+    "instances": [
+      { "id": "A", "of": "builtin/pin_in", "x": 6, "y": 6, "rot": 0, "mirror": false, "params": { "name": "A" } },
+      { "id": "B", "of": "builtin/pin_in", "x": 31, "y": 19, "rot": 0, "mirror": true, "params": { "name": "B" } },
+      { "id": "Y", "of": "builtin/pin_out", "x": 31, "y": 9, "rot": 0, "mirror": false, "params": { "name": "Y" } },
+      { "id": "Q1", "of": "builtin/pmos", "x": 14, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q2", "of": "builtin/pmos", "x": 22, "y": 6, "rot": 0, "mirror": true, "params": {} },
+      { "id": "Q3", "of": "builtin/nmos", "x": 18, "y": 13, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q4", "of": "builtin/nmos", "x": 18, "y": 19, "rot": 0, "mirror": true, "params": {} },
+      { "id": "VDD", "of": "builtin/vdd", "x": 18, "y": 2, "rot": 0, "mirror": false, "params": {} },
+      { "id": "GND", "of": "builtin/gnd", "x": 18, "y": 22, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[18, 2], [18, 3]] },
+      { "points": [[18, 3], [14, 3], [14, 4]] },
+      { "points": [[18, 3], [22, 3], [22, 4]] },
+      { "points": [[14, 8], [14, 9], [18, 9]] },
+      { "points": [[18, 9], [22, 9]] },
+      { "points": [[18, 9], [18, 11]] },
+      { "points": [[22, 9], [22, 8]] },
+      { "points": [[22, 9], [31, 9]] },
+      { "points": [[18, 15], [18, 17]] },
+      { "points": [[18, 21], [18, 22]] },
+      { "points": [[6, 6], [9, 6]] },
+      { "points": [[9, 6], [12, 6]] },
+      { "points": [[9, 6], [9, 13], [16, 13]] },
+      { "points": [[31, 19], [27, 19]] },
+      { "points": [[27, 19], [20, 19]] },
+      { "points": [[27, 19], [27, 6], [24, 6]] }
+    ],
+    "labels": []
+  }
+}

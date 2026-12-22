@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "name": "priority_encoder",
+  "description": "Y1 and Y0 give the number of the highest input that is 1. VALID is 0 when no input is 1, because the number means nothing then.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 10, "h": 2 },
+      { "type": "text", "x": 5, "y": -0.7, "text": "priority_encoder", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 4, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "I0", "of": "builtin/wave_probe", "x": 14, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 8, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "I1", "of": "builtin/wave_probe", "x": 14, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 12, "rot": 0, "mirror": false, "params": { "frequency": 250000, "duty": 50, "delay": 0 } },
+      { "id": "I2", "of": "builtin/wave_probe", "x": 14, "y": 12, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "P4", "of": "builtin/pulse", "x": 4, "y": 16, "rot": 0, "mirror": false, "params": { "frequency": 125000, "duty": 50, "delay": 0 } },
+      { "id": "I3", "of": "builtin/wave_probe", "x": 14, "y": 16, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "U1", "of": "builtin/or2", "x": 31, "y": 4, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/not", "x": 27, "y": 11, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U3", "of": "builtin/and2", "x": 36, "y": 12, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U4", "of": "builtin/or2", "x": 48, "y": 13, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U5", "of": "builtin/or2", "x": 31, "y": 20, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U6", "of": "builtin/or2", "x": 48, "y": 21, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Y1", "of": "builtin/wave_probe", "x": 56, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } },
+      { "id": "Y0", "of": "builtin/wave_probe", "x": 56, "y": 13, "rot": 0, "mirror": false, "params": { "color": "#0e7490" } },
+      { "id": "VALID", "of": "builtin/wave_probe", "x": 56, "y": 21, "rot": 0, "mirror": false, "params": { "color": "#be123c" } }
+    ],
+    "wires": [
+      { "points": [[6, 4], [14, 4]] },
+      { "points": [[6, 8], [14, 8]] },
+      { "points": [[6, 12], [14, 12]] },
+      { "points": [[6, 16], [14, 16]] },
+      { "points": [[34, 4], [56, 4]] },
+      { "points": [[30, 11], [33, 11]] },
+      { "points": [[39, 12], [45, 12]] },
+      { "points": [[51, 13], [56, 13]] },
+      { "points": [[34, 20], [45, 20]] },
+      { "points": [[51, 21], [56, 21]] },
+      { "points": [[28, 3], [24, 3]] },
+      { "points": [[28, 5], [24, 5]] },
+      { "points": [[24, 11], [20, 11]] },
+      { "points": [[33, 13], [29, 13]] },
+      { "points": [[45, 14], [41, 14]] },
+      { "points": [[28, 19], [24, 19]] },
+      { "points": [[28, 21], [24, 21]] },
+      { "points": [[45, 22], [41, 22]] }
+    ],
+    "labels": [
+      { "net": "I0", "x": 8, "y": 4 },
+      { "net": "I1", "x": 8, "y": 8 },
+      { "net": "I2", "x": 8, "y": 12 },
+      { "net": "I3", "x": 8, "y": 16 },
+      { "net": "Y1", "x": 40, "y": 4 },
+      { "net": "I3", "x": 24, "y": 3 },
+      { "net": "I2", "x": 24, "y": 5 },
+      { "net": "I2", "x": 20, "y": 11 },
+      { "net": "I1", "x": 29, "y": 13 },
+      { "net": "I3", "x": 41, "y": 14 },
+      { "net": "I0", "x": 24, "y": 19 },
+      { "net": "I1", "x": 24, "y": 21 },
+      { "net": "Y1", "x": 41, "y": 22 }
+    ]
+  }
+}

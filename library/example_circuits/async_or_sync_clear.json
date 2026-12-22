@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "name": "async_or_sync_clear",
+  "description": "Both flip-flops load a 1 at every rising edge of CLK and share the same CLR. The asynchronous one goes to 0 as soon as CLR rises. The synchronous one waits for the next rising edge. It misses a CLR that ends before then.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 12, "h": 2 },
+      { "type": "text", "x": 6, "y": -0.7, "text": "async_or_sync_clear", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 9, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 14, "rot": 0, "mirror": false, "params": { "frequency": 290000, "duty": 20, "delay": 0 } },
+      { "id": "VDD", "of": "builtin/vdd", "x": 23, "y": 5, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U1", "of": "builtin/dff_aclr", "x": 30, "y": 8, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/dff_sclr", "x": 30, "y": 20, "rot": 0, "mirror": false, "params": {} },
+      { "id": "CLK", "of": "builtin/wave_probe", "x": 11, "y": 0, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "CLR", "of": "builtin/wave_probe", "x": 13, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "ASYNC", "of": "builtin/wave_probe", "x": 37, "y": 7, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "SYNC", "of": "builtin/wave_probe", "x": 37, "y": 19, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } }
+    ],
+    "wires": [
+      { "points": [[23, 5], [23, 7]] },
+      { "points": [[23, 7], [27, 7]] },
+      { "points": [[23, 7], [23, 19], [27, 19]] },
+      { "points": [[6, 9], [9, 9]] },
+      { "points": [[9, 9], [19, 9]] },
+      { "points": [[9, 9], [9, 0], [11, 0]] },
+      { "points": [[19, 9], [27, 9]] },
+      { "points": [[19, 9], [19, 21], [27, 21]] },
+      { "points": [[6, 14], [11, 14]] },
+      { "points": [[11, 14], [17, 14]] },
+      { "points": [[11, 14], [11, 4], [13, 4]] },
+      { "points": [[17, 14], [30, 14], [30, 11]] },
+      { "points": [[17, 14], [17, 23], [27, 23]] },
+      { "points": [[33, 7], [37, 7]] },
+      { "points": [[33, 19], [37, 19]] }
+    ],
+    "labels": []
+  }
+}

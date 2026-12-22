@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "name": "majority_from_mux",
+  "description": "A multiplexer can replace any small circuit. A and B choose one of four inputs, and each of these is 0, C or 1. The result matches the majority vote made from gates. Change the inputs to make a different function.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 11, "h": 2 },
+      { "type": "text", "x": 5.5, "y": -0.7, "text": "majority_from_mux", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 4, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "C", "of": "builtin/wave_probe", "x": 14, "y": 4, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 8, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "B", "of": "builtin/wave_probe", "x": 14, "y": 8, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 12, "rot": 0, "mirror": false, "params": { "frequency": 250000, "duty": 50, "delay": 0 } },
+      { "id": "A", "of": "builtin/wave_probe", "x": 14, "y": 12, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "U1", "of": "builtin/mux4", "x": 34, "y": 8, "rot": 0, "mirror": false, "params": {} },
+      { "id": "GND", "of": "builtin/gnd", "x": 22, "y": 5, "rot": 0, "mirror": false, "params": {} },
+      { "id": "VDD", "of": "builtin/vdd", "x": 22, "y": 11, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Y", "of": "builtin/wave_probe", "x": 42, "y": 13, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "L1", "of": "builtin/lamp", "x": 42, "y": 8, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 4], [14, 4]] },
+      { "points": [[6, 8], [14, 8]] },
+      { "points": [[6, 12], [14, 12]] },
+      { "points": [[31, 5], [22, 5]] },
+      { "points": [[31, 11], [22, 11]] },
+      { "points": [[37, 8], [39, 8]] },
+      { "points": [[39, 8], [42, 8]] },
+      { "points": [[39, 8], [39, 13], [42, 13]] },
+      { "points": [[31, 7], [27, 7]] },
+      { "points": [[31, 9], [27, 9]] },
+      { "points": [[35, 13], [35, 16]] },
+      { "points": [[33, 13], [33, 16]] }
+    ],
+    "labels": [
+      { "net": "C", "x": 8, "y": 4 },
+      { "net": "B", "x": 8, "y": 8 },
+      { "net": "A", "x": 8, "y": 12 },
+      { "net": "C", "x": 27, "y": 7 },
+      { "net": "C", "x": 27, "y": 9 },
+      { "net": "B", "x": 35, "y": 16 },
+      { "net": "A", "x": 33, "y": 16 }
+    ]
+  }
+}

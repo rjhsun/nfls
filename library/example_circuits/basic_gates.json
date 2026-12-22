@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "name": "basic_gates",
+  "description": "Six gates share two inputs, which go through all four combinations. Predict the waveform of each gate, then press Run to check.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 7, "h": 2 },
+      { "type": "text", "x": 3.5, "y": -0.7, "text": "basic_gates", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 4, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 8, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "A", "of": "builtin/wave_probe", "x": 11, "y": -4, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "B", "of": "builtin/wave_probe", "x": 13, "y": 0, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "U1", "of": "builtin/and2", "x": 24, "y": 5, "rot": 0, "mirror": false, "params": {} },
+      { "id": "AND", "of": "builtin/wave_probe", "x": 31, "y": 5, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "U2", "of": "builtin/nand2", "x": 24, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "NAND", "of": "builtin/wave_probe", "x": 31, "y": 10, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "U3", "of": "builtin/or2", "x": 24, "y": 15, "rot": 0, "mirror": false, "params": {} },
+      { "id": "OR", "of": "builtin/wave_probe", "x": 31, "y": 15, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } },
+      { "id": "U4", "of": "builtin/nor2", "x": 24, "y": 20, "rot": 0, "mirror": false, "params": {} },
+      { "id": "NOR", "of": "builtin/wave_probe", "x": 31, "y": 20, "rot": 0, "mirror": false, "params": { "color": "#0e7490" } },
+      { "id": "U5", "of": "builtin/xor2", "x": 24, "y": 25, "rot": 0, "mirror": false, "params": {} },
+      { "id": "XOR", "of": "builtin/wave_probe", "x": 31, "y": 25, "rot": 0, "mirror": false, "params": { "color": "#be123c" } },
+      { "id": "U6", "of": "builtin/xnor2", "x": 24, "y": 30, "rot": 0, "mirror": false, "params": {} },
+      { "id": "XNOR", "of": "builtin/wave_probe", "x": 31, "y": 30, "rot": 0, "mirror": false, "params": { "color": "#4b5563" } }
+    ],
+    "wires": [
+      { "points": [[6, 4], [9, 4]] },
+      { "points": [[9, 4], [17, 4]] },
+      { "points": [[9, 4], [9, -4], [11, -4]] },
+      { "points": [[17, 4], [17, 9]] },
+      { "points": [[17, 4], [21, 4]] },
+      { "points": [[17, 9], [17, 14]] },
+      { "points": [[17, 9], [21, 9]] },
+      { "points": [[17, 14], [17, 19]] },
+      { "points": [[17, 14], [21, 14]] },
+      { "points": [[17, 19], [17, 24]] },
+      { "points": [[17, 19], [21, 19]] },
+      { "points": [[17, 24], [17, 29], [21, 29]] },
+      { "points": [[17, 24], [21, 24]] },
+      { "points": [[6, 8], [11, 8]] },
+      { "points": [[11, 8], [19, 8]] },
+      { "points": [[11, 8], [11, 0], [13, 0]] },
+      { "points": [[19, 8], [19, 6], [21, 6]] },
+      { "points": [[19, 8], [19, 11]] },
+      { "points": [[19, 11], [19, 16]] },
+      { "points": [[19, 11], [21, 11]] },
+      { "points": [[19, 16], [19, 21]] },
+      { "points": [[19, 16], [21, 16]] },
+      { "points": [[19, 21], [19, 26]] },
+      { "points": [[19, 21], [21, 21]] },
+      { "points": [[19, 26], [19, 31], [21, 31]] },
+      { "points": [[19, 26], [21, 26]] },
+      { "points": [[27, 5], [31, 5]] },
+      { "points": [[27, 10], [31, 10]] },
+      { "points": [[27, 15], [31, 15]] },
+      { "points": [[27, 20], [31, 20]] },
+      { "points": [[27, 25], [31, 25]] },
+      { "points": [[27, 30], [31, 30]] }
+    ],
+    "labels": []
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "name": "mux4_select",
+  "description": "S1 and S0 count from 0 to 3 and choose D0, D1, D2 and D3 in turn. D0 and D1 are pulses with different speeds. Click D2 and D3 to change them.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 7, "h": 2 },
+      { "type": "text", "x": 3.5, "y": -0.7, "text": "mux4_select", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 3, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 7, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "D2", "of": "builtin/toggle", "x": 4, "y": 11, "rot": 0, "mirror": false, "params": { "initial": 1 } },
+      { "id": "D3", "of": "builtin/toggle", "x": 4, "y": 15, "rot": 0, "mirror": false, "params": { "initial": 0 } },
+      { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 19, "rot": 0, "mirror": false, "params": { "frequency": 125000, "duty": 50, "delay": 0 } },
+      { "id": "P4", "of": "builtin/pulse", "x": 4, "y": 25, "rot": 0, "mirror": false, "params": { "frequency": 62500, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "builtin/mux4", "x": 26, "y": 8, "rot": 0, "mirror": false, "params": {} },
+      { "id": "D0", "of": "builtin/wave_probe", "x": 11, "y": -3, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "D1", "of": "builtin/wave_probe", "x": 13, "y": 1, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "S0", "of": "builtin/wave_probe", "x": 11, "y": 22, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "S1", "of": "builtin/wave_probe", "x": 11, "y": 28, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "Y", "of": "builtin/wave_probe", "x": 34, "y": 32, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } },
+      { "id": "L1", "of": "builtin/lamp", "x": 34, "y": 8, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 3], [9, 3]] },
+      { "points": [[9, 3], [20, 3], [20, 5], [23, 5]] },
+      { "points": [[9, 3], [9, -3], [11, -3]] },
+      { "points": [[6, 7], [11, 7]] },
+      { "points": [[11, 7], [23, 7]] },
+      { "points": [[11, 7], [11, 1], [13, 1]] },
+      { "points": [[6, 11], [18, 11], [18, 9], [23, 9]] },
+      { "points": [[6, 15], [20, 15], [20, 11], [23, 11]] },
+      { "points": [[6, 19], [9, 19]] },
+      { "points": [[9, 19], [27, 19], [27, 13]] },
+      { "points": [[9, 19], [9, 22], [11, 22]] },
+      { "points": [[6, 25], [9, 25]] },
+      { "points": [[9, 25], [25, 25], [25, 13]] },
+      { "points": [[9, 25], [9, 28], [11, 28]] },
+      { "points": [[29, 8], [32, 8]] },
+      { "points": [[32, 8], [34, 8]] },
+      { "points": [[32, 8], [32, 32], [34, 32]] }
+    ],
+    "labels": []
+  }
+}

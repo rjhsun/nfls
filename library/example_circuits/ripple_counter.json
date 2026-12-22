@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "name": "ripple_counter",
+  "description": "Counts clock pulses from 0 to 15. Each flip-flop flips when the one before it goes back to 0, so it changes half as often. Changes ripple from one flip-flop to the next. Zoom in where several bits change to see this.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 9, "h": 2 },
+      { "type": "text", "x": 4.5, "y": -0.7, "text": "ripple_counter", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "COUNT", "of": "builtin/bus_decoder", "x": 40, "y": -3, "rot": 0, "mirror": false, "params": { "bits": 4, "radix": "Decimal" } },
+      { "id": "P1", "of": "builtin/pulse", "x": 6, "y": 11, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "CLK", "of": "builtin/wave_probe", "x": 12, "y": 5, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "U1", "of": "builtin/dff", "x": 20, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q0", "of": "builtin/wave_probe", "x": 28, "y": 5, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "U2", "of": "builtin/dff", "x": 34, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q1", "of": "builtin/wave_probe", "x": 42, "y": 5, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "U3", "of": "builtin/dff", "x": 48, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q2", "of": "builtin/wave_probe", "x": 56, "y": 5, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "U4", "of": "builtin/dff", "x": 62, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Q3", "of": "builtin/wave_probe", "x": 70, "y": 5, "rot": 0, "mirror": false, "params": { "color": "#b8860b" } }
+    ],
+    "wires": [
+      { "points": [[8, 11], [10, 11]] },
+      { "points": [[10, 11], [17, 11]] },
+      { "points": [[10, 11], [10, 5], [12, 5]] },
+      { "points": [[23, 11], [25, 11]] },
+      { "points": [[25, 11], [25, 14], [15, 14], [15, 9], [17, 9]] },
+      { "points": [[25, 11], [31, 11]] },
+      { "points": [[23, 9], [26, 9], [26, 5], [28, 5]] },
+      { "points": [[37, 11], [39, 11]] },
+      { "points": [[39, 11], [39, 14], [29, 14], [29, 9], [31, 9]] },
+      { "points": [[39, 11], [45, 11]] },
+      { "points": [[37, 9], [40, 9], [40, 5], [42, 5]] },
+      { "points": [[51, 11], [53, 11]] },
+      { "points": [[53, 11], [53, 14], [43, 14], [43, 9], [45, 9]] },
+      { "points": [[53, 11], [59, 11]] },
+      { "points": [[51, 9], [54, 9], [54, 5], [56, 5]] },
+      { "points": [[65, 11], [67, 11], [67, 14], [57, 14], [57, 9], [59, 9]] },
+      { "points": [[65, 9], [68, 9], [68, 5], [70, 5]] },
+      { "points": [[38, -3], [38, 0]] },
+      { "points": [[39, -3], [39, 0]] },
+      { "points": [[40, -3], [40, 0]] },
+      { "points": [[41, -3], [41, 0]] }
+    ],
+    "labels": [
+      { "net": "Q0", "x": 26, "y": 7 },
+      { "net": "Q1", "x": 40, "y": 7 },
+      { "net": "Q2", "x": 54, "y": 7 },
+      { "net": "Q3", "x": 68, "y": 7 },
+      { "net": "Q3", "x": 38, "y": 0 },
+      { "net": "Q2", "x": 39, "y": 0 },
+      { "net": "Q1", "x": 40, "y": 0 },
+      { "net": "Q0", "x": 41, "y": 0 }
+    ]
+  }
+}

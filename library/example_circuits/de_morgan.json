@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "name": "de_morgan",
+  "description": "NOT (A AND B) is the same as (NOT A) OR (NOT B). Both circuits share the same inputs, and Y1 and Y2 always agree.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 6, "h": 2 },
+      { "type": "text", "x": 3, "y": -0.7, "text": "de_morgan", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 4, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 8, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "A", "of": "builtin/wave_probe", "x": 11, "y": -4, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "B", "of": "builtin/wave_probe", "x": 13, "y": 0, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "U1", "of": "builtin/nand2", "x": 32, "y": 5, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/not", "x": 25, "y": 12, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U3", "of": "builtin/not", "x": 25, "y": 17, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U4", "of": "builtin/or2", "x": 36, "y": 14, "rot": 0, "mirror": false, "params": {} },
+      { "id": "Y1", "of": "builtin/wave_probe", "x": 44, "y": 5, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "Y2", "of": "builtin/wave_probe", "x": 44, "y": 14, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } }
+    ],
+    "wires": [
+      { "points": [[6, 4], [9, 4]] },
+      { "points": [[9, 4], [17, 4]] },
+      { "points": [[9, 4], [9, -4], [11, -4]] },
+      { "points": [[17, 4], [29, 4]] },
+      { "points": [[17, 4], [17, 12], [22, 12]] },
+      { "points": [[6, 8], [11, 8]] },
+      { "points": [[11, 8], [19, 8]] },
+      { "points": [[11, 8], [11, 0], [13, 0]] },
+      { "points": [[19, 8], [19, 17], [22, 17]] },
+      { "points": [[19, 8], [19, 6], [29, 6]] },
+      { "points": [[28, 12], [30, 12], [30, 13], [33, 13]] },
+      { "points": [[28, 17], [30, 17], [30, 15], [33, 15]] },
+      { "points": [[35, 5], [44, 5]] },
+      { "points": [[39, 14], [44, 14]] }
+    ],
+    "labels": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": "pulse",
+  "description": "Repeating pulse, such as a clock. Each period starts at 0 and ends at 1.",
+  "builtin": {
+    "kind": "pulse",
+    "params": [
+      { "name": "frequency", "type": "number", "default": 1000000, "min": 0.001, "max": 100000000, "unit": "Hz" },
+      { "name": "duty", "type": "number", "default": 50, "min": 1, "max": 99, "unit": "%" },
+      { "name": "delay", "type": "integer", "default": 0, "min": 0, "max": 1000000000000, "unit": "ns" }
+    ]
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": -3, "y": -1, "w": 4, "h": 2 },
+      { "type": "line", "points": [[-2.5, 0.5], [-1.7, 0.5], [-1.7, -0.5], [-0.8, -0.5], [-0.8, 0.5], [0, 0.5], [0, -0.5], [0.5, -0.5]] },
+      { "type": "line", "points": [[1, 0], [2, 0]] }
+    ],
+    "pins": [
+      { "name": "Y", "dir": "out", "x": 2, "y": 0 }
+    ]
+  }
+}

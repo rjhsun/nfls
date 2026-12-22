@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "name": "vdd",
+  "description": "The power supply, such as a battery. Always 1.",
+  "builtin": {
+    "kind": "vdd",
+    "params": []
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[0, 0], [0, -1]] },
+      { "type": "line", "points": [[-1, -1], [1, -1]] },
+      { "type": "text", "x": 0, "y": -1.7, "text": "VDD", "size": 1, "align": "center" }
+    ],
+    "pins": [
+      { "name": "Y", "dir": "out", "x": 0, "y": 0 }
+    ]
+  }
+}

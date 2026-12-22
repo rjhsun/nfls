@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "name": "traffic_light",
+  "description": "A counter steps through eight equal times. Green lasts three, yellow one and red four. Three gates and two inverters turn the count into the lights. Try to give yellow two steps.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 8, "h": 2 },
+      { "type": "text", "x": 4, "y": -0.7, "text": "traffic_light", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 7, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "./my_counter4", "x": 18, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "GND", "of": "builtin/gnd", "x": 15, "y": 10, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U2", "of": "builtin/nand2", "x": 37, "y": 8, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U3", "of": "builtin/not", "x": 37, "y": 15, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U4", "of": "builtin/not", "x": 46, "y": 19, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U5", "of": "builtin/and2", "x": 58, "y": 9, "rot": 0, "mirror": false, "params": {} },
+      { "id": "U6", "of": "builtin/and2", "x": 58, "y": 18, "rot": 0, "mirror": false, "params": {} },
+      { "id": "GREEN", "of": "builtin/lamp", "x": 65, "y": 9, "rot": 0, "mirror": false, "params": {} },
+      { "id": "YELLOW", "of": "builtin/lamp", "x": 65, "y": 18, "rot": 0, "mirror": false, "params": {} },
+      { "id": "RED", "of": "builtin/lamp", "x": 65, "y": 24, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 7], [17, 7]] },
+      { "points": [[17, 9], [15, 9], [15, 10]] },
+      { "points": [[26, 7], [34, 7]] },
+      { "points": [[26, 9], [34, 9]] },
+      { "points": [[26, 11], [30, 11], [30, 15]] },
+      { "points": [[30, 15], [34, 15]] },
+      { "points": [[30, 15], [30, 24], [65, 24]] },
+      { "points": [[40, 8], [42, 8]] },
+      { "points": [[42, 8], [55, 8]] },
+      { "points": [[42, 8], [42, 19], [43, 19]] },
+      { "points": [[40, 15], [51, 15]] },
+      { "points": [[51, 15], [51, 10], [55, 10]] },
+      { "points": [[51, 15], [51, 17], [55, 17]] },
+      { "points": [[49, 19], [55, 19]] },
+      { "points": [[61, 9], [65, 9]] },
+      { "points": [[61, 18], [65, 18]] }
+    ],
+    "labels": []
+  }
+}

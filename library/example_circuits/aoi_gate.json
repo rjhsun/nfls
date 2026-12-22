@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "name": "aoi_gate",
+  "description": "Y is 0 while A and B are both 1, or while C is 1. Double-click U1 to see the transistors inside, even during a run. An AND, an OR and an inverter would do the same with more transistors.",
+  "symbol": {
+    "shapes": [
+      { "type": "rect", "x": 0, "y": 0, "w": 5, "h": 2 },
+      { "type": "text", "x": 2.5, "y": -0.7, "text": "aoi_gate", "align": "center" }
+    ],
+    "pins": []
+  },
+  "schematic": {
+    "instances": [
+      { "id": "P1", "of": "builtin/pulse", "x": 4, "y": 5, "rot": 0, "mirror": false, "params": { "frequency": 1000000, "duty": 50, "delay": 0 } },
+      { "id": "P2", "of": "builtin/pulse", "x": 4, "y": 9, "rot": 0, "mirror": false, "params": { "frequency": 500000, "duty": 50, "delay": 0 } },
+      { "id": "P3", "of": "builtin/pulse", "x": 4, "y": 13, "rot": 0, "mirror": false, "params": { "frequency": 250000, "duty": 50, "delay": 0 } },
+      { "id": "U1", "of": "./my_aoi", "x": 24, "y": 6, "rot": 0, "mirror": false, "params": {} },
+      { "id": "A", "of": "builtin/wave_probe", "x": 11, "y": -1, "rot": 0, "mirror": false, "params": { "color": "#1b66c9" } },
+      { "id": "B", "of": "builtin/wave_probe", "x": 13, "y": 3, "rot": 0, "mirror": false, "params": { "color": "#c2410c" } },
+      { "id": "C", "of": "builtin/wave_probe", "x": 11, "y": 16, "rot": 0, "mirror": false, "params": { "color": "#15803d" } },
+      { "id": "Y", "of": "builtin/wave_probe", "x": 38, "y": 15, "rot": 0, "mirror": false, "params": { "color": "#a21caf" } },
+      { "id": "L1", "of": "builtin/lamp", "x": 38, "y": 7, "rot": 0, "mirror": false, "params": {} }
+    ],
+    "wires": [
+      { "points": [[6, 5], [9, 5]] },
+      { "points": [[9, 5], [20, 5], [20, 7], [23, 7]] },
+      { "points": [[9, 5], [9, -1], [11, -1]] },
+      { "points": [[6, 9], [11, 9]] },
+      { "points": [[11, 9], [23, 9]] },
+      { "points": [[11, 9], [11, 3], [13, 3]] },
+      { "points": [[6, 13], [9, 13]] },
+      { "points": [[9, 13], [20, 13], [20, 11], [23, 11]] },
+      { "points": [[9, 13], [9, 16], [11, 16]] },
+      { "points": [[29, 7], [36, 7]] },
+      { "points": [[36, 7], [38, 7]] },
+      { "points": [[36, 7], [36, 15], [38, 15]] }
+    ],
+    "labels": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": "nand4",
+  "description": "0 when every input is 1.",
+  "builtin": {
+    "kind": "nand4",
+    "params": [
+      { "name": "delay", "type": "integer", "default": 1, "min": 1, "max": 1000000, "unit": "ns" }
+    ]
+  },
+  "symbol": {
+    "shapes": [
+      { "type": "line", "points": [[-1, -2.5], [-2, -2.5], [-2, 2.5], [-1, 2.5]] },
+      { "type": "arc", "x": -1, "y": 0, "r": 2.5, "start": 270, "end": 90 },
+      { "type": "circle", "x": 1.75, "y": 0, "r": 0.25 },
+      { "type": "line", "points": [[-3, -2], [-2, -2]] },
+      { "type": "line", "points": [[-3, -1], [-2, -1]] },
+      { "type": "line", "points": [[-3, 1], [-2, 1]] },
+      { "type": "line", "points": [[-3, 2], [-2, 2]] },
+      { "type": "line", "points": [[2, 0], [3, 0]] }
+    ],
+    "pins": [
+      { "name": "A", "dir": "in", "x": -3, "y": -2 },
+      { "name": "B", "dir": "in", "x": -3, "y": -1 },
+      { "name": "C", "dir": "in", "x": -3, "y": 1 },
+      { "name": "D", "dir": "in", "x": -3, "y": 2 },
+      { "name": "Y", "dir": "out", "x": 3, "y": 0 }
+    ]
+  }
+}
