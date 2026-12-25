@@ -245,4 +245,4 @@ writeSized("probes", "bus_probe", "Shows several wires as one number in the wave
 const portName: ParamDef[] = [{ name: "name", type: "text", default: "" }];
 write("pins", "pin_in", "An input of this component.", [line([-3, -0.7], [-1.7, -0.7], [-1, 0], [-1.7, 0.7], [-3, 0.7], [-3, -0.7]), line([-1, 0], [0, 0])], [pin("P", "inout", 0, 0)], portName);
 write("pins", "pin_out", "An output of this component.", [line([0, 0], [1, 0]), line([1, -0.7], [2.3, -0.7], [3, 0], [2.3, 0.7], [1, 0.7], [1, -0.7])], [pin("P", "inout", 0, 0)], portName);
-write("pins", "pin_inout", "An input and output of this component.", [line([0, 0], [1, 0], [1.7, -0.7], [2.3, -0.7], [3, 0], [2.3, 0.7], [1.7, 0.7], [1, 0])], [pin("P", "inout", 0, 0)], portName);
+write("pins", "pin_inout", "An input and output of this component.", [line([0, 0], [1, 0]), line([1, 0], [1.7, -0.7], [2.3, -0.7], [3, 0], [2.3, 0.7], [1.7, 0.7], [1, 0])], [pin("P", "inout", 0, 0)], portName);

@@ -117,6 +117,7 @@ main { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; mi
 .cv > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; outline: 0; }
 .gdot { fill: var(--grid); }
 .line { fill: none; stroke: var(--part); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.fill { fill: var(--bg); }
 .body { fill: var(--bg); stroke: var(--part); stroke-width: 1.3; }
 .wire { fill: none; stroke: var(--wire); stroke-width: 1.3; stroke-linejoin: round; }
 .wire.sel { stroke: var(--sel); stroke-width: 2; }
@@ -138,7 +139,7 @@ main { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; mi
 .lamp .body { fill: color-mix(in srgb, var(--lamp) 16%, var(--bg)); }
 .glow { fill: none; }
 .part.lit .lamp .body { fill: var(--lamp); }
-.part.lit .glow { fill: var(--lamp); opacity: .4; }
+.part.lit .glow { fill: color-mix(in srgb, var(--lamp) 40%, var(--bg)); }
 .part.unknown .lamp .body { fill: var(--unknown); stroke-dasharray: 3 2; }
 .part.err .body, .part.err .line { stroke: var(--bad); }
 .part.warn .body, .part.warn .line { stroke: var(--warn); }

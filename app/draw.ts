@@ -13,6 +13,63 @@ export const escape = (s: unknown): string => String(s).replace(/[&<>"']/g, (c) 
 const n = (v: number) => Math.round(v * GRID * 100) / 100;
 const pathOf = (points: readonly Point[]) => `M${points.map(([x, y]) => `${n(x)} ${n(y)}`).join("L")}`;
 
+/** Where an arc starts and ends. */
+const arcEnds = (s: Extract<Shape, { type: "arc" }>): [Point, Point] => {
+  const at = (deg: number): Point => [s.x + s.r * Math.cos((deg * Math.PI) / 180), s.y + s.r * Math.sin((deg * Math.PI) / 180)];
+  return [at(s.start), at(s.end)];
+};
+/** The rest of a path from one end of an arc to the other. */
+const arcTo = (s: Extract<Shape, { type: "arc" }>, [x, y]: Point, back = false): string => {
+  const sweep = (((s.end - s.start) % 360) + 360) % 360;
+  return `A${n(s.r)} ${n(s.r)} 0 ${sweep > 180 ? 1 : 0} ${back ? 0 : 1} ${n(x)} ${n(y)}`;
+};
+
+const meets = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.02;
+
+/** The areas that lines and arcs enclose, as paths. A line that is closed by itself makes one, and so do pieces that meet end to end. */
+export function enclosed(shapes: readonly Shape[]): string[] {
+  const closed: string[] = [];
+  let pieces: { ends: [Point, Point]; path: (back: boolean) => string }[] = [];
+  for (const s of shapes) {
+    if (s.type === "arc") {
+      const ends = arcEnds(s);
+      pieces.push({ ends, path: (back) => arcTo(s, ends[back ? 0 : 1], back) });
+    } else if (s.type === "line") {
+      const ends: [Point, Point] = [s.points[0]!, s.points.at(-1)!];
+      if (meets(...ends)) closed.push(pathOf(s.points));
+      else pieces.push({ ends, path: (back) => pathOf(back ? s.points.toReversed() : s.points).replace("M", "L") });
+    }
+  }
+  // Pins and other pieces with a free end don't enclose anything.
+  for (let before = Infinity; pieces.length < before; ) {
+    before = pieces.length;
+    pieces = pieces.filter((p) => p.ends.every((end) => pieces.some((q) => q !== p && q.ends.some((e) => meets(e, end)))));
+  }
+  while (pieces.length > 0) {
+    const [first] = pieces.splice(0, 1);
+    const [start, second] = first!.ends;
+    let end = second;
+    let path = pathOf([start]) + first!.path(false);
+    while (!meets(end, start)) {
+      const i = pieces.findIndex((p) => p.ends.some((e) => meets(e, end)));
+      if (i < 0) break;
+      const [next] = pieces.splice(i, 1);
+      const back = !meets(next!.ends[0], end);
+      path += next!.path(back);
+      end = next!.ends[back ? 0 : 1];
+    }
+    if (meets(end, start)) closed.push(path);
+  }
+  return closed;
+}
+
+const fills = new WeakMap<readonly Shape[], string>();
+/** Hides the grid and the wires behind a symbol. It goes below the symbol's own lines. */
+function drawFill(shapes: readonly Shape[]): string {
+  if (!fills.has(shapes)) fills.set(shapes, enclosed(shapes).map((d) => `<path class="fill" d="${d}"/>`).join(""));
+  return fills.get(shapes)!;
+}
+
 function drawShape(s: Exclude<Shape, { type: "text" }>, style: string): string {
   switch (s.type) {
     case "line":
@@ -22,10 +79,8 @@ function drawShape(s: Exclude<Shape, { type: "text" }>, style: string): string {
     case "circle":
       return `<circle class="body" cx="${n(s.x)}" cy="${n(s.y)}" r="${n(s.r)}"${style}/>`;
     case "arc": {
-      const at = (deg: number): Point => [s.x + s.r * Math.cos((deg * Math.PI) / 180), s.y + s.r * Math.sin((deg * Math.PI) / 180)];
-      const sweep = (((s.end - s.start) % 360) + 360) % 360;
-      const [a, b] = [at(s.start), at(s.end)];
-      return `<path class="line" d="M${n(a[0])} ${n(a[1])}A${n(s.r)} ${n(s.r)} 0 ${sweep > 180 ? 1 : 0} 1 ${n(b[0])} ${n(b[1])}"${style}/>`;
+      const [a, b] = arcEnds(s);
+      return `<path class="line" d="${pathOf([a])}${arcTo(s, b)}"${style}/>`;
     }
   }
 }
@@ -51,14 +106,15 @@ function drawText(s: Extract<Shape, { type: "text" }>, at: Placement): string {
 function drawSymbol(component: Component, at: Placement, color?: string, params?: Instance["params"]): string {
   if (component.builtin?.kind === "lamp") {
     const { shapes } = component.symbol;
-    const bulb = shapes.map((s) => (s.type === "circle" ? `<circle class="glow" cx="${n(s.x)}" cy="${n(s.y)}" r="${n(s.r) + 5}"/>` : "") + (s.type === "text" ? "" : drawShape(s, ""))).join("");
+    const glow = shapes.map((s) => (s.type === "circle" ? `<circle class="glow" cx="${n(s.x)}" cy="${n(s.y)}" r="${n(s.r) + 5}"/>` : "")).join("");
+    const bulb = glow + shapes.map((s) => (s.type === "text" ? "" : drawShape(s, ""))).join("");
     return `<g class="lamp" style="--lamp:${lampColor(params?.color)}" transform="${transformOf(at)}">${bulb}</g>`;
   }
   const style = color ? ` style="stroke:${escape(color)}"` : "";
   const { shapes } = component.symbol;
   const lines = shapes.map((s) => (s.type === "text" ? "" : drawShape(s, style))).join("");
   const texts = shapes.map((s) => (s.type === "text" ? drawText(s, at) : "")).join("");
-  return `<g transform="${transformOf(at)}">${lines}</g>${texts}`;
+  return `<g transform="${transformOf(at)}">${drawFill(shapes)}${lines}</g>${texts}`;
 }
 
 /** A symbol as the symbol view shows it, with its pins. */
@@ -73,7 +129,7 @@ export function drawSymbolView({ shapes, pins }: SymbolView, sel: SymbolSelectio
     const name = named.has(p.name) ? "" : `<text class="pinname" x="${n(p.x)}" y="${n(p.y) - 4}">${escape(p.name)}</text>`;
     return `<g data-symbol-pin="${escape(p.name)}"${sel.pins.has(p.name) ? ' class="sel"' : ""}><rect class="spin" x="${n(p.x) - 2.2}" y="${n(p.y) - 2.2}" width="4.4" height="4.4"/>${name}</g>`;
   });
-  return [...lines, ...texts, ...marks].join("");
+  return [drawFill(shapes), ...lines, ...texts, ...marks].join("");
 }
 
 /** A small picture for the parts list. */
